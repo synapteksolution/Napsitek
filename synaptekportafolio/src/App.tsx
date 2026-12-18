@@ -1,7 +1,7 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import './styles/App.css'
 import Navbar from './components/Navbar';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { SEOUpdater } from './components/SEOUpdater';
@@ -14,6 +14,7 @@ const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const MethodologyPage = lazy(() => import('./pages/MethodologyPage'));
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 const PAGES: Record<PageKey, ComponentType> = {
   home: Home,
@@ -24,9 +25,12 @@ const PAGES: Record<PageKey, ComponentType> = {
   contact: ContactPage,
 }
 
-function App() {
+/**
+ * Contenido del sitio sin el router: el navegador lo envuelve en <BrowserRouter> (main.tsx)
+ * y el prerender del build en <StaticRouter> (entry-server.tsx).
+ */
+export default function App() {
   return (
-    <Router>
       <LanguageProvider>
         <SEOUpdater />
         <div className="flex flex-col min-h-screen bg-[var(--ink-900)] text-[var(--paper)] overflow-x-hidden">
@@ -42,7 +46,7 @@ function App() {
                     return <Route key={`${page}-${lang}`} path={ROUTES[page][lang]} element={<Page />} />
                   }),
                 )}
-                <Route path="/*" element={<Home />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
           </div>
@@ -50,8 +54,5 @@ function App() {
           <Footer />
         </div>
       </LanguageProvider>
-    </Router>
   )
 }
-
-export default App

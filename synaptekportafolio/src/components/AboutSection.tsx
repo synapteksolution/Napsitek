@@ -1,7 +1,8 @@
 import { useLanguage } from '../i18n/LanguageContext'
 
 
-export function AboutSection() {
+export function AboutSection({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' }) {
+  const Heading = headingLevel
   const { t } = useLanguage()
 
   return (
@@ -16,7 +17,7 @@ export function AboutSection() {
       <div className="wrap max-w-7xl mx-auto px-6 relative z-10">
         <div className="section-head text-center mb-16 mx-auto max-w-3xl">
           <span className="eyebrow text-[var(--ochre)] font-bold tracking-[0.2em] uppercase text-xs">{t.about.eyebrow}</span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 text-white leading-tight">{t.about.headline}</h2>
+          <Heading className="text-4xl md:text-5xl font-bold mt-4 mb-6 text-white leading-tight">{t.about.headline}</Heading>
           <p className="text-gray-300 max-w-3xl mx-auto text-lg leading-relaxed">{t.about.paragraph}</p>
         </div>
         <div className="problem-grid grid grid-cols-1 md:grid-cols-3 gap-8">

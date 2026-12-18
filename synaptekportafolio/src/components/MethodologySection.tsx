@@ -11,7 +11,8 @@ import {
   Rocket
 } from 'lucide-react'
 
-export function MethodologySection() {
+export function MethodologySection({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' }) {
+  const Heading = headingLevel
   const { t } = useLanguage()
   
   const METHODOLOGY_STEPS = [
@@ -74,9 +75,9 @@ export function MethodologySection() {
               {t.methodology.eyebrow}
             </div>
           </div>
-          <h2 className="text-4xl md:text-5xl font-black mb-6 text-white tracking-tight leading-tight">
+          <Heading className="text-4xl md:text-5xl font-black mb-6 text-white tracking-tight leading-tight">
             {t.methodology.headlinePrefix} <span className="text-[var(--ochre-light)]">{t.methodology.headlineEm}</span>
-          </h2>
+          </Heading>
           <p className="text-xl text-slate-400 mb-8 leading-relaxed max-w-2xl mx-auto">
             {t.methodology.paragraph}
           </p>

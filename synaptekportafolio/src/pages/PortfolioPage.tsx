@@ -28,7 +28,7 @@ export default function PortfolioPage() {
         <div className="wrap max-w-7xl mx-auto px-6">
           <div className="section-head mb-16">
             <span className="eyebrow text-[var(--ochre)] font-bold tracking-[0.2em] uppercase text-xs">{t.portfolio.eyebrow}</span>
-            <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 text-white leading-tight">{t.portfolio.headline}</h2>
+            <h1 className="text-4xl md:text-5xl font-bold mt-4 mb-6 text-white leading-tight">{t.portfolio.headline}</h1>
           </div>
 
           {/* Testimonial */}

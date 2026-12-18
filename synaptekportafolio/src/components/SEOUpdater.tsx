@@ -36,12 +36,22 @@ export function SEOUpdater() {
   const { t, lang } = useLanguage()
 
   useEffect(() => {
-    const page = pageFromPath(pathname) ?? 'home'
+    const page = pageFromPath(pathname)
+    document.documentElement.lang = lang
+
+    const robots = document.head.querySelector('meta[name="robots"]')
+    if (!page) {
+      // Ruta inexistente: título de 404 y noindex para que Google no la indexe
+      document.title = t.seo.notFound.title
+      upsertMeta('name', 'robots', 'noindex')
+      return
+    }
+    robots?.remove()
+
     const pageSeo = t.seo[page]
     const url = SITE_URL + localePath(page, lang)
 
     document.title = pageSeo.title
-    document.documentElement.lang = lang
 
     upsertMeta('name', 'description', pageSeo.description)
     upsertMeta('property', 'og:title', pageSeo.title)

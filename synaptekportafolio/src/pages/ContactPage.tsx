@@ -17,7 +17,7 @@ export default function ContactPage() {
         <div className="wrap max-w-7xl mx-auto px-6 relative z-10">
           <div className="text-center mb-12">
             <span className="eyebrow text-[var(--moss)] font-bold tracking-[0.2em] uppercase text-xs">{t.contactPage.eyebrow}</span>
-            <h2 className="text-3xl md:text-4xl font-bold mt-4 mb-4 text-white leading-tight">{t.contactPage.headline}</h2>
+            <h1 className="text-3xl md:text-4xl font-bold mt-4 mb-4 text-white leading-tight">{t.contactPage.headline}</h1>
             <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">{t.contactPage.paragraph}</p>
           </div>
           
