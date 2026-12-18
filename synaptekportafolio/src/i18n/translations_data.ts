@@ -17,8 +17,34 @@ const es = {
     links: { home: 'Inicio', about: 'Sobre Nosotros', services: 'Servicios', portfolio: 'Portafolio', tech: 'Metodología', contact: 'Contacto' },
     cta: 'Agendar cita', openMenu: 'Abrir menú de navegación', logoAlt: 'Napsi Tek Logo', whatsappMsg: 'Hola, me gustaría agendar un diagnóstico con Napsi Tek.'
   },
+  home: {
+    servicesEyebrow: 'Qué hacemos',
+    servicesHeadline: 'Cuatro formas de quitarle trabajo manual a tu negocio',
+    services: [
+      { title: 'Páginas web y landing pages', desc: 'Tu vitrina digital 24/7, rápida y pensada para que te escriban.' },
+      { title: 'Tiendas online', desc: 'Vende en automático con pasarela de pagos integrada.' },
+      { title: 'Sistemas a la medida', desc: 'Inventario, costos y administración en un solo lugar.' },
+      { title: 'Automatización con IA', desc: 'Agentes que responden y agendan por WhatsApp a cualquier hora.' }
+    ],
+    servicesCta: 'Ver todos los servicios'
+  },
+  faq: {
+    eyebrow: 'Preguntas frecuentes',
+    headline: 'Lo que suelen preguntarnos antes de empezar',
+    items: [
+      { q: '¿Cuánto cuesta un proyecto?', a: 'Depende de lo que necesites. Antes de cotizar hacemos una entrevista y un documento de requerimientos; con eso te proponemos sprints de costo fijo, así sabes desde el inicio cuánto vale cada entrega.' },
+      { q: '¿Cuándo pago?', a: 'Al cerrar cada sprint, cuando ya ves la funcionalidad funcionando. Nunca pagas por trabajo que no has visto. Si prefieres, también puedes pagar el 100% por adelantado con descuento.' },
+      { q: '¿Cuánto tiempo toma?', a: 'Cada sprint tiene una fecha de entrega ideal y una fecha máxima. Si tu proyecto tiene varias piezas (por ejemplo, página web y sistema administrativo), avanzan en paralelo para entregarte antes.' },
+      { q: '¿El código es mío?', a: 'Sí. El código te pertenece y se entrega completo una vez pagado el proyecto.' },
+      { q: '¿Qué pasa después de la entrega?', a: 'Cerramos con un sprint de pruebas sin costo y te damos 3 meses de soporte gratuito para ajustes menores. Desde el mes 4 puedes tomar un plan mensual de soporte si lo necesitas.' },
+      { q: '¿Trabajan con negocios fuera de Colombia?', a: 'Sí. Trabajamos por videollamada, en español o en inglés, con negocios de cualquier país.' },
+      { q: '¿Qué puede hacer la inteligencia artificial por mi negocio?', a: 'Por ejemplo, un agente conectado a tu WhatsApp que responde preguntas frecuentes y agenda citas a cualquier hora, sin que tengas que estar pendiente del celular.' },
+      { q: '¿Cómo empezamos?', a: 'Agenda una videollamada de 20 minutos sin compromiso. Analizamos cómo trabajas hoy y te proponemos una solución.' }
+    ],
+    cta: 'Agendar videollamada'
+  },
   hero: {
-    headline1: 'Desarrollo de software y automatización para', headlineEm: 'acelerar tu negocio.', paragraph: 'Ya sea que tengas una barbería, una sastrería o una clínica, diseñamos páginas web y sistemas a la medida que eliminan el trabajo manual: desde agendamiento inteligente de citas hasta el control exacto de tu inventario.', ctaPrimary: 'Agendar cita', ctaSecondary: 'Ver portafolio', ctaChat: 'Chatear'
+    headline1: 'Desarrollo de software y automatización para', headlineEm: 'acelerar tu negocio.', paragraph: 'Ya sea que tengas una barbería, una sastrería o una clínica, en Colombia o en cualquier otro país, diseñamos páginas web, sistemas a la medida y agentes de IA que eliminan el trabajo manual: desde un asistente que responde y agenda por WhatsApp hasta el control exacto de tu inventario.', ctaPrimary: 'Agendar cita', ctaSecondary: 'Ver portafolio', ctaChat: 'Chatear'
   },
   about: {
     eyebrow: 'Nuestra Esencia',
@@ -84,7 +110,17 @@ const es = {
         { title: 'Atención 24/7', desc: 'Tus clientes reciben atención inmediata a cualquier hora del día, respondiendo dudas frecuentes y agendando citas sin intervención humana.' },
         { title: 'Análisis de Sentimiento', desc: 'Entendemos qué quieren tus clientes y cómo se sienten, para ofrecer respuestas y recomendaciones hiperpersonalizadas.' }
       ],
-      btnContact: 'Quiero implementar IA'
+      btnContact: 'Quiero implementar IA',
+      demo: {
+        label: 'Ejemplo ilustrativo',
+        title: 'Asistente de WhatsApp',
+        messages: [
+          { from: 'client', text: 'Hola, ¿tienen cita mañana en la tarde?' },
+          { from: 'bot', text: '¡Hola! Mañana tengo libre 3:00 p. m. y 4:30 p. m. ¿Cuál te sirve?' },
+          { from: 'client', text: 'La de las 4:30' },
+          { from: 'bot', text: 'Listo, quedaste agendado mañana a las 4:30 p. m. Te enviaré un recordatorio una hora antes.' }
+        ]
+      }
     }
   },
   methodology: {
@@ -200,8 +236,34 @@ const en: typeof es = {
     links: { home: 'Home', about: 'About Us', services: 'Services', portfolio: 'Portfolio', tech: 'Methodology', contact: 'Contact' },
     cta: 'Book a call', openMenu: 'Open navigation menu', logoAlt: 'Napsi Tek Logo', whatsappMsg: 'Hi Napsi Tek, I would like to book a discovery call.'
   },
+  home: {
+    servicesEyebrow: 'What we do',
+    servicesHeadline: 'Four ways to take manual work off your plate',
+    services: [
+      { title: 'Websites & landing pages', desc: 'Your 24/7 storefront, fast and built to get you inquiries.' },
+      { title: 'Online stores', desc: 'Sell on autopilot with an integrated payment gateway.' },
+      { title: 'Custom systems', desc: 'Inventory, costs and operations in one place.' },
+      { title: 'AI automation', desc: 'Agents that answer and book appointments on WhatsApp around the clock.' }
+    ],
+    servicesCta: 'See all services'
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    headline: 'What people usually ask before we start',
+    items: [
+      { q: 'How much does a project cost?', a: 'It depends on what you need. Before quoting, we interview you and write a requirements document; then we propose fixed-price sprints, so you know upfront what each delivery costs.' },
+      { q: 'When do I pay?', a: "At the end of each sprint, once you see the feature working. You never pay for work you haven't seen. You can also prepay 100% with a discount." },
+      { q: 'How long does it take?', a: 'Each sprint has a target date and a maximum date. If your project has several parts (for example, a website and an admin system), they move forward in parallel so you get it sooner.' },
+      { q: 'Do I own the code?', a: 'Yes. The code is yours and is handed over in full once the project is paid.' },
+      { q: 'What happens after delivery?', a: 'We finish with a free testing sprint and give you 3 months of free support for minor adjustments. From month 4 you can take a monthly support plan if you need one.' },
+      { q: 'Do you work with businesses outside Colombia?', a: 'Yes. We work over video calls, in English or Spanish, with businesses in any country.' },
+      { q: 'What can AI do for my business?', a: 'For example, an agent connected to your WhatsApp that answers common questions and books appointments at any hour, so you don’t have to be glued to your phone.' },
+      { q: 'How do we get started?', a: "Book a free, no-commitment 20-minute video call. We look at how you work today and propose a solution." }
+    ],
+    cta: 'Book a video call'
+  },
   hero: {
-    headline1: 'Software development and automation to', headlineEm: 'accelerate your business.', paragraph: 'Whether you run a barbershop, a tailor shop, or a clinic, we design custom websites and systems that eliminate manual work: from smart appointment scheduling to exact inventory control.', ctaPrimary: 'Book a call', ctaSecondary: 'View portfolio', ctaChat: 'Chat with us'
+    headline1: 'Software development and automation to', headlineEm: 'accelerate your business.', paragraph: 'Whether you run a barbershop, a tailor shop, or a clinic, wherever you are, we build custom websites, systems and AI agents that eliminate manual work: from an assistant that answers and books on WhatsApp to exact inventory control.', ctaPrimary: 'Book a call', ctaSecondary: 'View portfolio', ctaChat: 'Chat with us'
   },
   about: {
     eyebrow: 'Our Essence',
@@ -267,7 +329,17 @@ const en: typeof es = {
         { title: '24/7 Customer Service', desc: 'Your customers get an instant reply at any hour: common questions answered and appointments booked without anyone on your team stepping in.' },
         { title: 'Sentiment Analysis', desc: 'We understand what your customers want and how they feel, so replies and recommendations are truly personal.' }
       ],
-      btnContact: 'I want to use AI'
+      btnContact: 'I want to use AI',
+      demo: {
+        label: 'Illustrative example',
+        title: 'WhatsApp assistant',
+        messages: [
+          { from: 'client', text: 'Hi, do you have anything tomorrow afternoon?' },
+          { from: 'bot', text: 'Hi! Tomorrow I have 3:00 PM and 4:30 PM open. Which works for you?' },
+          { from: 'client', text: '4:30, please' },
+          { from: 'bot', text: "Done, you're booked for tomorrow at 4:30 PM. I'll send you a reminder an hour before." }
+        ]
+      }
     }
   },
   methodology: {

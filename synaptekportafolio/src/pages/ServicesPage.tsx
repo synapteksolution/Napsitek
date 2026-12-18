@@ -1,4 +1,5 @@
 import { ServicesSection } from '../components/ServicesSection'
+import { FaqSection } from '../components/FaqSection'
 import { useLanguage } from '../i18n/LanguageContext'
 
 export default function ServicesPage() {
@@ -10,6 +11,7 @@ export default function ServicesPage() {
         <p className="text-gray-300 text-lg mt-4 max-w-3xl mx-auto leading-relaxed">{t.services.pageIntro}</p>
       </header>
       <ServicesSection />
+      <FaqSection />
     </div>
   )
 }

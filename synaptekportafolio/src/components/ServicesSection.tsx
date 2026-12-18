@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import { ShoppingBag, CreditCard, Zap, TrendingUp, BarChart3, PackageSearch, ShieldCheck, ExternalLink } from 'lucide-react'
+import { ShoppingBag, CreditCard, Zap, TrendingUp, BarChart3, PackageSearch, ShieldCheck, ExternalLink, Bot, Clock, HeartHandshake } from 'lucide-react'
 
 export function ServicesSection() {
   const { t, lp } = useLanguage()
-  const { web, ecommerce, systems } = t.services
+  const { web, ecommerce, systems, ai } = t.services
 
   return (
     <section id="servicios" className="py-24 bg-[var(--ink-900)] relative overflow-hidden flex flex-col gap-32">
@@ -245,6 +245,70 @@ export function ServicesSection() {
             </div>
           </div>
           
+        </div>
+      </div>
+      {/* BLOQUE 4: AUTOMATIZACIÓN CON IA (el texto ya existía en el diccionario pero no se mostraba) */}
+      <div id="ia" className="max-w-[1200px] mx-auto px-6 lg:px-8 relative z-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <span className="eyebrow text-[var(--moss)] font-bold tracking-[0.2em] uppercase text-xs">{ai.eyebrow}</span>
+            <h2 className="text-4xl lg:text-5xl font-bold mt-4 mb-6 text-white leading-tight">
+              {ai.headlinePrefix}<span className="text-[var(--moss)]">{ai.headlineEm}</span>
+            </h2>
+            <p className="text-gray-300 text-lg mb-8 leading-relaxed">{ai.paragraph}</p>
+
+            <div className="space-y-6">
+              {ai.features.map((f, i) => {
+                const Icon = i === 0 ? Clock : HeartHandshake
+                return (
+                  <div key={f.title} className="flex gap-4">
+                    <div className="mt-1 bg-[var(--moss)]/15 p-2 rounded-lg h-fit text-[var(--moss)]">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="text-white font-bold text-lg">{f.title}</h3>
+                      <p className="text-gray-400 text-sm mt-1 leading-relaxed">{f.desc}</p>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="mt-10">
+              <Link to={lp('contact')} className="inline-flex items-center gap-2 bg-[var(--moss)] text-white font-bold py-3 px-8 rounded-full hover:opacity-90 transition-opacity duration-300">
+                {ai.btnContact}
+                <Bot className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Conversación de ejemplo (marcada como ilustrativa, no es un cliente real) */}
+          <figure className="rounded-2xl border border-white/10 bg-[#0b141a] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)] overflow-hidden">
+            <div className="flex items-center gap-3 px-5 py-4 bg-[#202c33]">
+              <div className="bg-[#25D366]/20 text-[#25D366] p-2 rounded-full">
+                <Bot className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-white font-semibold text-sm">{ai.demo.title}</p>
+                <p className="text-gray-400 text-xs">{ai.demo.label}</p>
+              </div>
+            </div>
+            <div className="p-5 space-y-3">
+              {ai.demo.messages.map((m, i) => (
+                <p
+                  key={i}
+                  className={
+                    m.from === 'bot'
+                      ? 'max-w-[85%] rounded-lg rounded-tl-none bg-[#202c33] px-4 py-2 text-sm text-gray-100'
+                      : 'max-w-[85%] ml-auto rounded-lg rounded-tr-none bg-[#005c4b] px-4 py-2 text-sm text-white'
+                  }
+                >
+                  {m.text}
+                </p>
+              ))}
+            </div>
+            <figcaption className="sr-only">{ai.demo.label}</figcaption>
+          </figure>
         </div>
       </div>
     </section>

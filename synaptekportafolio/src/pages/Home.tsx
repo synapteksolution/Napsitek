@@ -4,6 +4,8 @@ import { Calendar } from 'lucide-react'
 import { waLink } from '../i18n/translations'
 import { AboutSection } from '../components/AboutSection'
 import { MethodologySection } from '../components/MethodologySection'
+import { ServicesOverview } from '../components/ServicesOverview'
+import { FaqSection } from '../components/FaqSection'
 
 export default function Home() {
   const { t, lp } = useLanguage()
@@ -57,11 +59,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- RESUMEN DE SERVICIOS ---------- */}
+      <ServicesOverview />
+
       {/* ---------- SOBRE NOSOTROS SECTION ---------- */}
       <AboutSection />
 
       {/* ---------- METODOLOGÍA SECTION ---------- */}
       <MethodologySection />
+
+      {/* ---------- PREGUNTAS FRECUENTES ---------- */}
+      <FaqSection />
 
 
 
