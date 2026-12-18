@@ -1,7 +1,7 @@
 import type { Lang } from './translations'
 
 /** Páginas del sitio. Cada una tiene una URL por idioma. */
-export type PageKey = 'home' | 'about' | 'services' | 'methodology' | 'portfolio' | 'contact'
+export type PageKey = 'home' | 'about' | 'services' | 'methodology' | 'portfolio' | 'contact' | 'privacy'
 
 export const LANGS: Lang[] = ['es', 'en']
 export const DEFAULT_LANG: Lang = 'es'
@@ -17,6 +17,7 @@ export const ROUTES: Record<PageKey, Record<Lang, string>> = {
   methodology: { es: '/metodologia', en: '/en/methodology' },
   portfolio: { es: '/portafolio', en: '/en/portfolio' },
   contact: { es: '/contacto', en: '/en/contact' },
+  privacy: { es: '/politica-de-privacidad', en: '/en/privacy-policy' },
 }
 
 export const PAGE_KEYS = Object.keys(ROUTES) as PageKey[]

@@ -14,6 +14,7 @@ const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const MethodologyPage = lazy(() => import('./pages/MethodologyPage'));
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 const PAGES: Record<PageKey, ComponentType> = {
@@ -23,6 +24,7 @@ const PAGES: Record<PageKey, ComponentType> = {
   methodology: MethodologyPage,
   portfolio: PortfolioPage,
   contact: ContactPage,
+  privacy: PrivacyPage,
 }
 
 /**

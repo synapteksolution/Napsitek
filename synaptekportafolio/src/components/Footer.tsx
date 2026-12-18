@@ -20,7 +20,10 @@ export default function Footer() {
           <Link to={lp('contact')} className="hover:text-[var(--moss)] transition-colors">{t.nav.links.contact}</Link>
           <LanguageSwitcher />
         </nav>
-        <span>{t.footer.tagline}</span>
+        <span>
+          {t.footer.tagline}{' '}
+          <Link to={lp('privacy')} className="underline hover:text-[var(--moss)] transition-colors">{t.footer.privacy}</Link>
+        </span>
       </div>
     </footer>
   )
