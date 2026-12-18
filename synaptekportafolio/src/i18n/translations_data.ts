@@ -1,7 +1,15 @@
 export const WA_PHONE = '573155047301'
+/** Enlace corto del WhatsApp Business (no admite texto prellenado). */
+export const WA_SHORT_LINK = 'https://wa.me/message/XRT5KYQZT64ZP1'
 
-export function waLink(_message?: string): string {
-  return 'https://wa.me/message/XRT5KYQZT64ZP1'
+/**
+ * Enlace de WhatsApp. Sin mensaje usa el enlace corto del negocio; con mensaje
+ * abre el chat con el texto ya escrito para que el prospecto solo tenga que enviarlo.
+ * IMPORTANTE: verificar que WA_PHONE sea el número del WhatsApp Business.
+ */
+export function waLink(message?: string): string {
+  if (!message) return WA_SHORT_LINK
+  return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`
 }
 
 const es = {

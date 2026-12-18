@@ -23,14 +23,35 @@ export class CalendarController {
 
   async createBooking(req: Request, res: Response): Promise<void> {
     try {
-      const { nombre, telefono, email, date, time }: BookingRequest = req.body
+      const { nombre, telefono, email, mensaje, date, time }: BookingRequest = req.body ?? {}
 
       if (!nombre || !telefono || !email || !date || !time) {
         res.status(400).json({ error: 'Todos los campos (nombre, telefono, email, date, time) son obligatorios' })
         return
       }
 
-      const result = await calendarService.createBooking({ nombre, telefono, email, date, time })
+      const isText = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max
+      if (
+        !isText(nombre, 120) ||
+        !isText(telefono, 40) ||
+        !isText(email, 160) ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        !/^\d{2}:\d{2}$/.test(time) ||
+        (mensaje !== undefined && (typeof mensaje !== 'string' || mensaje.length > 1000))
+      ) {
+        res.status(400).json({ error: 'Revisa los datos del formulario: hay campos con un formato inválido.' })
+        return
+      }
+
+      const result = await calendarService.createBooking({
+        nombre: nombre.trim(),
+        telefono: telefono.trim(),
+        email: email.trim(),
+        mensaje: mensaje?.trim() || undefined,
+        date,
+        time,
+      })
       if (!result.success) {
         res.status(400).json(result)
         return

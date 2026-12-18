@@ -2,6 +2,7 @@ export interface BookingRequest {
   nombre: string
   telefono: string
   email: string
+  mensaje?: string // Qué quiere resolver el prospecto (opcional)
   date: string // YYYY-MM-DD
   time: string // HH:mm (e.g. "10:00")
   timeZone?: string // e.g. "America/Bogota"

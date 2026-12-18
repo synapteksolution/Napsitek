@@ -1,6 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext'
 import { Link } from 'react-router-dom'
 import { Calendar } from 'lucide-react'
+import { waLink } from '../i18n/translations'
 import { AboutSection } from '../components/AboutSection'
 import { MethodologySection } from '../components/MethodologySection'
 
@@ -37,7 +38,7 @@ export default function Home() {
             <div className="btn-row justify-start animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500 flex flex-wrap gap-4 mt-8">
               <Link to="/contacto" className="btn-primary">{t.hero.ctaPrimary}</Link>
               <a 
-                href="https://wa.me/message/XRT5KYQZT64ZP1" 
+                href={waLink()}
                 target="_blank" 
                 rel="noreferrer" 
                 className="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold py-3 px-8 rounded-full hover:bg-[#20b858] transition-transform hover:scale-105 duration-300"
