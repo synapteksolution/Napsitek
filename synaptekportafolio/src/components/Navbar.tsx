@@ -47,7 +47,10 @@ export default function Navbar() {
         <div className="flex items-center h-full">
           <Link to="/" className="flex items-center group h-full">
             <img
-              src="/images/logo2.jpeg"
+              src="/images/opt/logo-128.webp"
+              width={128}
+              height={128}
+              decoding="async"
               alt={t.nav.logoAlt}
               className="object-cover opacity-90 group-hover:opacity-100 transition-all duration-700 h-[64px] w-[64px] rounded-full border-2 border-[var(--moss)]/30 hover:border-[var(--moss)]"
               loading="eager"

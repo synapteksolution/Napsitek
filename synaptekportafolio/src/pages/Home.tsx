@@ -14,12 +14,15 @@ export default function Home() {
       <section className="hero overflow-hidden relative">
         {/* BACKGROUND VIDEO WITH UX OVERLAY */}
         <div className="absolute inset-0 z-0 bg-[var(--ink-900)]">
-          <video 
-            src="/images/videoinicio.mp4"
+          <video
+            src="/images/opt/hero.mp4"
+            poster="/images/opt/hero-poster.webp"
+            preload="metadata"
             autoPlay
             loop
             muted
             playsInline
+            aria-hidden="true"
             className="w-full h-full object-cover opacity-40"
           />
           {/* Gradients for readability (UX) and blending */}
@@ -65,8 +68,8 @@ export default function Home() {
       <section className="cta-final py-24 relative overflow-hidden bg-[var(--ink-900)]" id="contacto">
         {/* BACKGROUND IMAGE CON OVERLAY */}
         <div 
-          className="absolute inset-0 z-0 opacity-15 pointer-events-none"
-          style={{ backgroundImage: 'url("/images/fondo.png")', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}
+          className="absolute inset-0 z-0 opacity-15 pointer-events-none md:bg-fixed"
+          style={{ backgroundImage: 'url("/images/opt/fondo.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }}
         ></div>
         <div className="absolute inset-0 z-0 bg-gradient-to-b from-[var(--ink-900)] via-[var(--ink-900)]/90 to-[var(--ink-900)] pointer-events-none"></div>
 

@@ -1,19 +1,25 @@
 export default function PortfolioPage() {
   const deliverables = [
     {
-      src: '/images/leveston/PAGINALEVESTON+.png',
+      src: '/images/opt/leveston-pagina-web.webp',
+      width: 1600,
+      height: 760,
       alt: 'Página web de Le Veston desarrollada por Synaptek',
       title: 'Diseño y Desarrollo Web',
       description: 'Página web premium con catálogo de colecciones, sistema de reservas y diseño responsivo adaptado a la identidad de marca de la sastrería.',
     },
     {
-      src: '/leveston inventarios.png',
+      src: '/images/opt/leveston-inventario.webp',
+      width: 1600,
+      height: 866,
       alt: 'Sistema de inventario de Le Veston desarrollado por Synaptek',
       title: 'Sistema de Inventario',
       description: 'Panel de control de inventario con monitorización de valor en stock, consumo mensual, alertas de reposición y costos promedio por metro de tela.',
     },
     {
-      src: '/images/sistemasadministrativos.png',
+      src: '/images/opt/sistema-administrativo.webp',
+      width: 1595,
+      height: 882,
       alt: 'Sistema administrativo de Le Veston desarrollado por Synaptek',
       title: 'Sistema Administrativo',
       description: 'Plataforma administrativa completa con gestión de órdenes, control de producción y seguimiento de clientes para la operación diaria de la sastrería.',
@@ -55,6 +61,9 @@ export default function PortfolioPage() {
                   <img
                     src={item.src}
                     alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    decoding="async"
                     className="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                     loading="lazy"
                   />
