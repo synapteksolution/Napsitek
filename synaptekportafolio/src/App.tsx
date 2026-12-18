@@ -5,6 +5,7 @@ import { Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { SEOUpdater } from './components/SEOUpdater';
+import { AnalyticsTracker } from './components/AnalyticsTracker';
 import LanguageBanner from './components/LanguageBanner';
 import { ROUTES, LANGS, type PageKey } from './i18n/routes';
 
@@ -35,6 +36,7 @@ export default function App() {
   return (
       <LanguageProvider>
         <SEOUpdater />
+        <AnalyticsTracker />
         <div className="flex flex-col min-h-screen bg-[var(--ink-900)] text-[var(--paper)] overflow-x-hidden">
           <Navbar />
           <LanguageBanner />
