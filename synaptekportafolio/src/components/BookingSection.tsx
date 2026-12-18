@@ -4,15 +4,32 @@ import { useCalendar } from '../lib/useCalendar'
 import { toDateString } from '../lib/storeTime'
 import { fetchAvailability, createBooking, type TimeSlot } from '../services/bookingApi'
 import { waLink as buildWaLink } from '../i18n/translations'
+import { useLanguage } from '../i18n/LanguageContext'
 
-const MONTHS = [
-  'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-  'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',
-]
-
-const WEEKDAYS = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM']
+/**
+ * Las horas del backend son de Colombia (UTC-5, sin horario de verano).
+ * Devuelve la misma hora en la zona del visitante, o null si coincide con Colombia.
+ */
+function localTimeHint(dateStr: string, time: string, locale: string): string | null {
+  try {
+    const visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone
+    const [h, m] = time.split(':').map(Number)
+    const [y, mo, d] = dateStr.split('-').map(Number)
+    const instant = new Date(Date.UTC(y, mo - 1, d, h + 5, m))
+    const fmt = (tz: string) =>
+      new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: tz }).format(instant)
+    const local = fmt(visitorTz)
+    return local === fmt('America/Bogota') ? null : local
+  } catch {
+    return null
+  }
+}
 
 export function BookingSection() {
+  const { t, lang } = useLanguage()
+  const b = t.booking
+  const MONTHS = b.months
+  const WEEKDAYS = b.weekdays
   const [selectedDate, setSelectedDate] = useState<Date>(new Date())
   const [selectedTime, setSelectedTime] = useState<string>('')
   const [slots, setSlots] = useState<TimeSlot[]>([])
@@ -66,7 +83,7 @@ export function BookingSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!selectedTime) {
-      setErrorMessage('Por favor selecciona una hora disponible.')
+      setErrorMessage(b.selectTimeError)
       return
     }
 
@@ -83,6 +100,7 @@ export function BookingSection() {
       telefono,
       email,
       mensaje: mensaje.trim() || undefined,
+      idioma: lang,
       date: formattedDate,
       time: selectedTime,
     })
@@ -92,7 +110,8 @@ export function BookingSection() {
     if (res.success) {
       setSubmitted(true)
     } else {
-      setErrorMessage(res.message || 'Error al procesar la reserva. Intenta de nuevo.')
+      // Los mensajes del backend están en español; en inglés mostramos uno genérico.
+      setErrorMessage(lang === 'es' ? res.message || b.genericError : b.genericError)
     }
   }
 
@@ -106,7 +125,7 @@ export function BookingSection() {
     setErrorMessage(null)
   }
 
-  const waMsg = `Hola Napsi Tek, me gustaría agendar un diagnóstico el día ${selectedDate.getDate()} de ${MONTHS[selectedDate.getMonth()]} a las ${selectedTime}. Mi nombre es ${nombre}.`
+  const waMsg = b.waMessage(selectedDate.getDate(), MONTHS[selectedDate.getMonth()], selectedTime, nombre)
   // Antes apuntaba a un número de prueba (573000000000) y los clientes no podían confirmar.
   const waLink = buildWaLink(waMsg)
 
@@ -118,16 +137,16 @@ export function BookingSection() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <h4 className="text-xl text-white font-bold tracking-tight flex items-center gap-2">
             <Calendar className="w-5 h-5 text-[var(--moss)]" />
-            Disponibilidad
+            {b.availability}
           </h4>
           <div className="flex gap-2 items-center">
-            <button type="button" aria-label="Mes anterior" onClick={handlePrevMonth} className="text-gray-400 hover:text-white transition-colors p-1">
+            <button type="button" aria-label={b.prevMonth} onClick={handlePrevMonth} className="text-gray-400 hover:text-white transition-colors p-1">
               <ChevronLeft className="w-5 h-5" />
             </button>
             <span className="text-xs tracking-widest uppercase font-bold text-gray-200 py-2 w-32 text-center select-none">
               {activeMonthLabel}
             </span>
-            <button type="button" aria-label="Mes siguiente" onClick={handleNextMonth} className="text-gray-400 hover:text-white transition-colors p-1">
+            <button type="button" aria-label={b.nextMonth} onClick={handleNextMonth} className="text-gray-400 hover:text-white transition-colors p-1">
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
@@ -160,7 +179,7 @@ export function BookingSection() {
                 key={`day-${d}`}
                 disabled={disabled}
                 aria-pressed={isSelected}
-                aria-label={`${d} de ${MONTHS[currentMonth]} de ${currentYear}`}
+                aria-label={b.dayLabel(d, MONTHS[currentMonth], currentYear)}
                 onClick={() => {
                   if (!disabled) {
                     setSelectedDate(new Date(currentYear, currentMonth, d))
@@ -184,16 +203,16 @@ export function BookingSection() {
         {/* Horas disponibles */}
         <div className="border-t border-gray-800 pt-6">
           <h5 className="text-xs text-gray-400 uppercase tracking-widest mb-1 font-semibold">
-            Horas Disponibles
+            {b.availableTimes}
           </h5>
-          <p className="text-[11px] text-gray-500 mb-4">Horario de Colombia (GMT-5)</p>
+          <p className="text-[11px] text-gray-500 mb-4">{b.timezoneNote}</p>
           {loadingSlots ? (
             <div className="flex items-center gap-2 text-xs text-gray-400 py-4">
               <Loader2 className="w-4 h-4 animate-spin text-[var(--moss)]" />
-              <span>Consultando disponibilidad en tiempo real...</span>
+              <span>{b.loadingSlots}</span>
             </div>
           ) : slots.length === 0 ? (
-            <p className="text-xs text-gray-500 py-2">No hay horarios disponibles para esta fecha.</p>
+            <p className="text-xs text-gray-500 py-2">{b.noSlots}</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {slots.map((slot) => {
@@ -222,6 +241,10 @@ export function BookingSection() {
                     }`}
                   >
                     {slot.time}
+                    {(() => {
+                      const hint = localTimeHint(toDateString(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate()), slot.time, lang)
+                      return hint ? <span className="ml-1 opacity-70">({hint} {b.yourTime})</span> : null
+                    })()}
                   </button>
                 )
               })}
@@ -233,15 +256,15 @@ export function BookingSection() {
       {/* LADO DERECHO: FORMULARIO */}
       <div className="w-full md:w-1/2 p-6 md:p-8 bg-[var(--ink-800)]">
         <h4 className="text-xl text-white font-bold tracking-tight mb-8">
-          Detalles del Contacto
+          {b.contactDetails}
         </h4>
 
         {submitted ? (
           <div className="flex flex-col items-center justify-center text-center h-full pb-10 space-y-6">
             <CheckCircle className="text-[var(--moss)] w-16 h-16" />
-            <p className="text-xl text-white font-bold">¡Reserva Agendada!</p>
+            <p className="text-xl text-white font-bold">{b.successTitle}</p>
             <p className="text-sm text-gray-400 max-w-xs">
-              Tu diagnóstico para el día {selectedDate.getDate()} de {MONTHS[selectedDate.getMonth()]} a las {selectedTime} ha sido agendado en Google Calendar.
+              {b.successText(selectedDate.getDate(), MONTHS[selectedDate.getMonth()], selectedTime)}
             </p>
             <a
               href={waLink}
@@ -250,10 +273,10 @@ export function BookingSection() {
               className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--moss)] hover:bg-[#86bb5e] text-black font-bold text-sm rounded transition-colors"
             >
               <MessageSquare className="w-4 h-4" />
-              Confirmar por WhatsApp
+              {b.confirmWhatsapp}
             </a>
             <button onClick={resetForm} className="text-xs text-gray-500 hover:text-white underline mt-4">
-              Agendar otra cita
+              {b.bookAnother}
             </button>
           </div>
         ) : (
@@ -265,13 +288,13 @@ export function BookingSection() {
             )}
 
             <div className="space-y-1">
-              <label htmlFor="booking-nombre" className="text-xs text-gray-400 font-semibold tracking-wider uppercase">Nombre Completo</label>
+              <label htmlFor="booking-nombre" className="text-xs text-gray-400 font-semibold tracking-wider uppercase">{b.nameLabel}</label>
               <input
                 id="booking-nombre"
                 required
                 type="text"
                 autoComplete="name"
-                placeholder="P. ej. Alejandro de la Torre"
+                placeholder={b.namePlaceholder}
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
                 className="w-full bg-[var(--ink-900)] border border-white/20 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors text-sm"
@@ -279,13 +302,13 @@ export function BookingSection() {
             </div>
             
             <div className="space-y-1">
-              <label htmlFor="booking-telefono" className="text-xs text-gray-400 font-semibold tracking-wider uppercase">Teléfono / WhatsApp</label>
+              <label htmlFor="booking-telefono" className="text-xs text-gray-400 font-semibold tracking-wider uppercase">{b.phoneLabel}</label>
               <input
                 id="booking-telefono"
                 required
                 type="tel"
                 autoComplete="tel"
-                placeholder="P. ej. 300 123 4567"
+                placeholder={b.phonePlaceholder}
                 value={telefono}
                 onChange={(e) => setTelefono(e.target.value)}
                 className="w-full bg-[var(--ink-900)] border border-white/20 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors text-sm"
@@ -293,13 +316,13 @@ export function BookingSection() {
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="booking-email" className="text-xs text-gray-400 font-semibold tracking-wider uppercase">Correo Electrónico</label>
+              <label htmlFor="booking-email" className="text-xs text-gray-400 font-semibold tracking-wider uppercase">{b.emailLabel}</label>
               <input
                 id="booking-email"
                 required
                 type="email"
                 autoComplete="email"
-                placeholder="tu@correo.com"
+                placeholder={b.emailPlaceholder}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full bg-[var(--ink-900)] border border-white/20 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors text-sm"
@@ -307,12 +330,12 @@ export function BookingSection() {
             </div>
             
             <div className="space-y-1">
-              <label htmlFor="booking-mensaje" className="text-xs text-gray-400 font-semibold tracking-wider uppercase">¿Qué te gustaría resolver? (opcional)</label>
+              <label htmlFor="booking-mensaje" className="text-xs text-gray-400 font-semibold tracking-wider uppercase">{b.messageLabel}</label>
               <textarea
                 id="booking-mensaje"
                 rows={3}
                 maxLength={1000}
-                placeholder="P. ej. Quiero que mis clientes agenden citas por WhatsApp sin que yo tenga que responder."
+                placeholder={b.messagePlaceholder}
                 value={mensaje}
                 onChange={(e) => setMensaje(e.target.value)}
                 className="w-full bg-[var(--ink-900)] border border-white/20 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors text-sm resize-y"
@@ -320,11 +343,11 @@ export function BookingSection() {
             </div>
 
             <div className="space-y-1 pt-2">
-              <span className="text-xs text-gray-400 font-semibold tracking-wider uppercase">Fecha Seleccionada</span>
+              <span className="text-xs text-gray-400 font-semibold tracking-wider uppercase">{b.selectedDate}</span>
               <div className="w-full bg-[var(--ink-900)]/50 border border-white/20 rounded px-4 py-3 text-gray-300 text-sm flex justify-between items-center">
                 <span>{toDateString(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate())}</span>
                 <span className={selectedTime ? 'text-[var(--moss)] font-bold' : 'text-gray-600'}>
-                  {selectedTime || 'Selecciona una hora'}
+                  {selectedTime || b.selectTime}
                 </span>
               </div>
             </div>
@@ -342,11 +365,11 @@ export function BookingSection() {
                 {submitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin text-[var(--ink-900)]" />
-                    <span>Agendando en Google Calendar...</span>
+                    <span>{b.submitting}</span>
                   </>
                 ) : (
                   <>
-                    Solicitar Reserva <CheckCircle className="w-4 h-4" />
+                    {b.submit} <CheckCircle className="w-4 h-4" />
                   </>
                 )}
               </button>

@@ -18,7 +18,7 @@ const es = {
     cta: 'Agendar cita', openMenu: 'Abrir menú de navegación', logoAlt: 'Napsi Tek Logo', whatsappMsg: 'Hola, me gustaría agendar un diagnóstico con Napsi Tek.'
   },
   hero: {
-    headline1: 'Desarrollo de software y automatización para', headlineEm: 'acelerar tu negocio.', paragraph: 'Ya sea que tengas una barbería, una sastrería o una clínica, diseñamos páginas web y sistemas a la medida que eliminan el trabajo manual: desde agendamiento inteligente de citas hasta el control exacto de tu inventario.', ctaPrimary: 'Agendar cita', ctaSecondary: 'Ver portafolio'
+    headline1: 'Desarrollo de software y automatización para', headlineEm: 'acelerar tu negocio.', paragraph: 'Ya sea que tengas una barbería, una sastrería o una clínica, diseñamos páginas web y sistemas a la medida que eliminan el trabajo manual: desde agendamiento inteligente de citas hasta el control exacto de tu inventario.', ctaPrimary: 'Agendar cita', ctaSecondary: 'Ver portafolio', ctaChat: 'Chatear'
   },
   about: {
     eyebrow: 'Nuestra Esencia',
@@ -31,34 +31,59 @@ const es = {
     ]
   },
   services: {
-    eyebrow: 'Tu vitrina digital 24/7',
-    headlinePrefix: 'Páginas Web y ',
-    headlineEm: 'Landing Pages',
-    paragraph: 'La primera impresión es la que cuenta. Diseñamos páginas web profesionales, ultrarrápidas y optimizadas para celulares, que transmiten confianza y convierten visitantes ocasionales en clientes recurrentes.',
-    features: [
-      { title: 'Velocidad y Posicionamiento (SEO)', desc: 'Aparece en Google. Construimos sitios optimizados para cargar en milisegundos, mejorando tu visibilidad y reteniendo la atención del cliente.' },
-      { title: 'Diseño Premium y Corporativo', desc: 'Adaptamos la identidad gráfica de tu negocio a un entorno digital moderno, asegurando que tu marca se perciba con el mayor nivel de profesionalismo.' }
-    ],
-    btnContact: 'Mejorar mi presencia web',
-    btnDemo: 'Ver ejemplo en vivo',
-    sysEyebrow: 'Tu operación, digitalizada',
-    sysHeadlinePrefix: 'Sistemas ',
-    sysHeadlineEm: 'a la medida',
-    sysParagraph: 'Si usas Excel o papel, estás perdiendo dinero. Desarrollamos software que controla tu inventario, ventas y agendamientos en un solo lugar.',
-    sysFeatures: [
-      { title: 'Automatización de Tareas Repetitivas', desc: 'Automatizamos la generación de reportes, envío de correos y facturación para que tú y tu equipo se enfoquen en vender.' },
-      { title: 'Control Total', desc: 'Conoce en tiempo real qué vendes, cuánto ganas y qué necesitas comprar. Todo desde una sola plataforma.' }
-    ],
-    sysBtnContact: 'Quiero automatizar mi negocio',
-    aiEyebrow: 'El futuro es hoy',
-    aiHeadlinePrefix: 'Automatización ',
-    aiHeadlineEm: 'con IA',
-    aiParagraph: 'Conectamos tus canales (como WhatsApp) con agentes de Inteligencia Artificial que responden y agendan por ti 24/7.',
-    aiFeatures: [
-      { title: 'Atención 24/7', desc: 'Tus clientes reciben atención inmediata a cualquier hora del día, respondiendo dudas frecuentes y agendando citas sin intervención humana.' },
-      { title: 'Análisis de Sentimiento', desc: 'Entendemos qué quieren tus clientes y cómo se sienten, para ofrecer respuestas y recomendaciones hiperpersonalizadas.' }
-    ],
-    aiBtnContact: 'Quiero implementar IA'
+    web: {
+      eyebrow: 'Tu vitrina digital 24/7',
+      headlinePrefix: 'Páginas Web y ',
+      headlineEm: 'Landing Pages',
+      paragraph: 'La primera impresión es la que cuenta. Diseñamos páginas web profesionales, ultrarrápidas y optimizadas para celulares, que transmiten confianza y convierten visitantes ocasionales en clientes recurrentes.',
+      features: [
+        { title: 'Velocidad y Posicionamiento (SEO)', desc: 'Aparece en Google. Construimos sitios optimizados para cargar en milisegundos, mejorando tu visibilidad y reteniendo la atención del cliente.' },
+        { title: 'Diseño Premium y Corporativo', desc: 'Adaptamos la identidad gráfica de tu negocio a un entorno digital moderno, asegurando que tu marca se perciba con el mayor nivel de profesionalismo.' }
+      ],
+      btnContact: 'Mejorar mi presencia web',
+      btnDemo: 'Ver ejemplo en vivo',
+      imageAlt: 'Página web de la sastrería Le Veston desarrollada por Napsi Tek'
+    },
+    ecommerce: {
+      eyebrow: 'Vende 24/7 sin esfuerzo',
+      headlinePrefix: 'Tu propio ecosistema de ',
+      headlineEm: 'ventas online',
+      paragraph: 'Ya no dependas solo de mensajes por WhatsApp para cerrar una venta. Diseñamos tiendas en línea y páginas web de alta conversión que funcionan en piloto automático. Cobras directo a tu cuenta bancaria, sin intermediarios complicados.',
+      features: [
+        { title: 'Pasarelas de Pago Integradas', desc: 'Conectamos Wompi, MercadoPago, ePayco o Stripe directo a tu web. Tus clientes pagan con tarjeta, PSE o transferencia en un par de clics.' },
+        { title: 'E-Commerce a tu medida', desc: 'Catálogos rápidos, carritos de compra optimizados para celular y gestión de inventario conectada a tu bodega física.' }
+      ],
+      btnContact: 'Quiero vender en automático',
+      imageAlt: 'Interfaz de pasarela de pagos integrada por Napsi Tek',
+      badgeTitle: 'Pago Confirmado',
+      badgeAmount: '+$120,000 COP'
+    },
+    systems: {
+      eyebrow: 'Control total de tu negocio',
+      headlinePrefix: 'Sistemas Administrativos y ',
+      headlineEm: 'Control de Inventario',
+      paragraph: 'Deja de adivinar qué tienes en bodega o usar Excel y libretas de papel. Desarrollamos paneles de administración hechos exactamente para tu flujo de trabajo: controlas lo que entra, lo que sale y calculas el margen real de cada venta.',
+      features: [
+        { title: 'Inventario inteligente', desc: 'No pierdas ventas por falta de stock. El sistema alerta automáticamente cuando un producto está por agotarse o requiere reposición.' },
+        { title: 'Reportes y Costeos Reales', desc: 'Calcula la rentabilidad real descontando mano de obra, insumos y envíos. Sabrás exactamente qué tan rentable es tu operación.' },
+        { title: 'Roles y Accesos Seguros', desc: 'Asigna permisos por usuario: el bodeguero solo ve inventario, tu equipo de ventas solo ve el catálogo y tú, como dueño, controlas todo el panorama.' }
+      ],
+      btnContact: 'Organizar mi negocio',
+      badgeTitle: 'Caso Real',
+      imageAlt: 'Sistema administrativo de la sastrería Le Veston desarrollado por Napsi Tek',
+      inventoryAlt: 'Sistema de inventario de la sastrería Le Veston desarrollado por Napsi Tek'
+    },
+    ai: {
+      eyebrow: 'El futuro es hoy',
+      headlinePrefix: 'Automatización ',
+      headlineEm: 'con IA',
+      paragraph: 'Conectamos tus canales (como WhatsApp) con agentes de Inteligencia Artificial que responden y agendan por ti 24/7.',
+      features: [
+        { title: 'Atención 24/7', desc: 'Tus clientes reciben atención inmediata a cualquier hora del día, respondiendo dudas frecuentes y agendando citas sin intervención humana.' },
+        { title: 'Análisis de Sentimiento', desc: 'Entendemos qué quieren tus clientes y cómo se sienten, para ofrecer respuestas y recomendaciones hiperpersonalizadas.' }
+      ],
+      btnContact: 'Quiero implementar IA'
+    }
   },
   methodology: {
     eyebrow: 'Garantías Napsi Tek',
@@ -96,6 +121,61 @@ const es = {
     headline: 'Cuéntanos cómo trabajas hoy y diseñamos la solución adecuada',
     paragraph: 'Selecciona el día y hora que mejor te convenga para una videollamada de 20 minutos. Analizamos tu operación y te proponemos un flujo eficiente sin compromiso.'
   },
+  portfolio: {
+    eyebrow: 'Portafolio',
+    headline: 'Casos de éxito y sistemas en producción',
+    testimonialQuote: '"Napsi Tek nos permitió unificar la agenda de pruebas de trajes de novio con el control de inventario de paños italianos importados y calcular el costo exacto de mano de obra y materiales por prenda. El ajuste operativo perfecto."',
+    testimonialName: 'Le Veston',
+    testimonialRole: 'Sastrería Premium',
+    deliverables: [
+      { title: 'Diseño y Desarrollo Web', description: 'Página web premium con catálogo de colecciones, sistema de reservas y diseño responsivo adaptado a la identidad de marca de la sastrería.', alt: 'Página web de Le Veston desarrollada por Napsi Tek' },
+      { title: 'Sistema de Inventario', description: 'Panel de control de inventario con monitorización de valor en stock, consumo mensual, alertas de reposición y costos promedio por metro de tela.', alt: 'Sistema de inventario de Le Veston desarrollado por Napsi Tek' },
+      { title: 'Sistema Administrativo', description: 'Plataforma administrativa completa con gestión de órdenes, control de producción y seguimiento de clientes para la operación diaria de la sastrería.', alt: 'Sistema administrativo de Le Veston desarrollado por Napsi Tek' }
+    ]
+  },
+  booking: {
+    months: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+    weekdays: ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'],
+    availability: 'Disponibilidad',
+    prevMonth: 'Mes anterior',
+    nextMonth: 'Mes siguiente',
+    availableTimes: 'Horas Disponibles',
+    timezoneNote: 'Horario de Colombia (GMT-5)',
+    yourTime: 'tu hora',
+    loadingSlots: 'Consultando disponibilidad en tiempo real...',
+    noSlots: 'No hay horarios disponibles para esta fecha.',
+    contactDetails: 'Detalles del Contacto',
+    nameLabel: 'Nombre Completo',
+    namePlaceholder: 'P. ej. Alejandro de la Torre',
+    phoneLabel: 'Teléfono / WhatsApp',
+    phonePlaceholder: 'P. ej. 300 123 4567',
+    emailLabel: 'Correo Electrónico',
+    emailPlaceholder: 'tu@correo.com',
+    messageLabel: '¿Qué te gustaría resolver? (opcional)',
+    messagePlaceholder: 'P. ej. Quiero que mis clientes agenden citas por WhatsApp sin que yo tenga que responder.',
+    selectedDate: 'Fecha Seleccionada',
+    selectTime: 'Selecciona una hora',
+    selectTimeError: 'Por favor selecciona una hora disponible.',
+    submit: 'Solicitar Reserva',
+    submitting: 'Agendando en Google Calendar...',
+    successTitle: '¡Reserva Agendada!',
+    successText: (day: number, month: string, time: string) => `Tu diagnóstico para el día ${day} de ${month} a las ${time} (hora de Colombia) ha sido agendado en Google Calendar.`,
+    confirmWhatsapp: 'Confirmar por WhatsApp',
+    bookAnother: 'Agendar otra cita',
+    genericError: 'Error al procesar la reserva. Intenta de nuevo.',
+    waMessage: (day: number, month: string, time: string, name: string) => `Hola Napsi Tek, me gustaría agendar un diagnóstico el día ${day} de ${month} a las ${time}. Mi nombre es ${name}.`,
+    dayLabel: (day: number, month: string, year: number) => `${day} de ${month} de ${year}`
+  },
+  footer: {
+    tagline: '© 2026 Napsi Tek — software para negocios.',
+    logoAlt: 'Napsi Tek Logo'
+  },
+  // Se muestra en la versión en español a visitantes con navegador en inglés, por eso está en inglés.
+  langBanner: {
+    text: 'This site is also available in English.',
+    cta: 'View in English',
+    dismiss: 'Close'
+  },
   seo: {
     siteName: 'Napsi Tek', ogLocale: 'es_CO',
     home: { title: 'Napsi Tek — Desarrollo de Software y Automatización con IA', description: 'Transformamos el caos operativo en sistemas eficientes.' },
@@ -110,10 +190,10 @@ const es = {
 const en: typeof es = {
   nav: {
     links: { home: 'Home', about: 'About Us', services: 'Services', portfolio: 'Portfolio', tech: 'Methodology', contact: 'Contact' },
-    cta: 'Book appointment', openMenu: 'Open navigation menu', logoAlt: 'Napsi Tek Logo', whatsappMsg: 'Hello, I would like to book a diagnostic with Napsi Tek.'
+    cta: 'Book a call', openMenu: 'Open navigation menu', logoAlt: 'Napsi Tek Logo', whatsappMsg: 'Hi Napsi Tek, I would like to book a discovery call.'
   },
   hero: {
-    headline1: 'Software development and automation to', headlineEm: 'accelerate your business.', paragraph: 'Whether you run a barbershop, a tailor shop, or a clinic, we design custom websites and systems that eliminate manual work: from smart appointment scheduling to exact inventory control.', ctaPrimary: 'Book appointment', ctaSecondary: 'View portfolio'
+    headline1: 'Software development and automation to', headlineEm: 'accelerate your business.', paragraph: 'Whether you run a barbershop, a tailor shop, or a clinic, we design custom websites and systems that eliminate manual work: from smart appointment scheduling to exact inventory control.', ctaPrimary: 'Book a call', ctaSecondary: 'View portfolio', ctaChat: 'Chat with us'
   },
   about: {
     eyebrow: 'Our Essence',
@@ -126,34 +206,59 @@ const en: typeof es = {
     ]
   },
   services: {
-    eyebrow: 'Your digital storefront 24/7',
-    headlinePrefix: 'Websites & ',
-    headlineEm: 'Landing Pages',
-    paragraph: 'First impressions matter. We design professional, ultra-fast, and mobile-optimized websites that convey trust and convert casual visitors into returning customers.',
-    features: [
-      { title: 'Speed & SEO', desc: 'Show up on Google. We build optimized sites that load in milliseconds, improving your visibility and retaining customer attention.' },
-      { title: 'Premium & Corporate Design', desc: 'We adapt your business\'s visual identity to a modern digital environment, ensuring your brand is perceived with the highest level of professionalism.' }
-    ],
-    btnContact: 'Improve my web presence',
-    btnDemo: 'View live example',
-    sysEyebrow: 'Your operation, digitized',
-    sysHeadlinePrefix: 'Custom ',
-    sysHeadlineEm: 'Systems',
-    sysParagraph: 'If you use Excel or paper, you\'re losing money. We develop software that controls your inventory, sales, and scheduling in one place.',
-    sysFeatures: [
-      { title: 'Repetitive Task Automation', desc: 'We automate report generation, email sending, and invoicing so you and your team can focus on selling.' },
-      { title: 'Total Control', desc: 'Know in real time what you sell, how much you earn, and what you need to buy. All from a single platform.' }
-    ],
-    sysBtnContact: 'I want to automate my business',
-    aiEyebrow: 'The future is today',
-    aiHeadlinePrefix: 'AI ',
-    aiHeadlineEm: 'Automation',
-    aiParagraph: 'We connect your channels (like WhatsApp) with Artificial Intelligence agents that answer and schedule for you 24/7.',
-    aiFeatures: [
-      { title: '24/7 Customer Service', desc: 'Your customers receive immediate attention at any time of the day, answering common questions and booking appointments without human intervention.' },
-      { title: 'Sentiment Analysis', desc: 'We understand what your customers want and how they feel, to offer hyper-personalized answers and recommendations.' }
-    ],
-    aiBtnContact: 'I want to implement AI'
+    web: {
+      eyebrow: 'Your 24/7 digital storefront',
+      headlinePrefix: 'Websites & ',
+      headlineEm: 'Landing Pages',
+      paragraph: 'First impressions matter. We design professional, lightning-fast, mobile-first websites that build trust and turn casual visitors into repeat customers.',
+      features: [
+        { title: 'Speed & SEO', desc: 'Get found on Google. We build sites that load in milliseconds, improving your visibility and keeping visitors engaged.' },
+        { title: 'Premium, Professional Design', desc: 'We translate your brand into a modern digital experience so your business looks as professional online as it is in person.' }
+      ],
+      btnContact: 'Improve my website',
+      btnDemo: 'See a live example',
+      imageAlt: 'Website for the Le Veston tailor shop built by Napsi Tek'
+    },
+    ecommerce: {
+      eyebrow: 'Sell 24/7 on autopilot',
+      headlinePrefix: 'Your own ',
+      headlineEm: 'online sales engine',
+      paragraph: 'Stop closing every sale by hand over WhatsApp. We build online stores and high-converting websites that sell on autopilot, with payments going straight to your bank account.',
+      features: [
+        { title: 'Integrated Payment Gateways', desc: 'We connect Stripe, MercadoPago, Wompi or ePayco directly to your site. Customers pay by card or bank transfer in a couple of clicks.' },
+        { title: 'Custom E-Commerce', desc: 'Fast catalogs, mobile-optimized checkouts and inventory management connected to your physical stock.' }
+      ],
+      btnContact: 'I want to sell online',
+      imageAlt: 'Payment gateway interface integrated by Napsi Tek',
+      badgeTitle: 'Payment Confirmed',
+      badgeAmount: '+$120,000 COP'
+    },
+    systems: {
+      eyebrow: 'Full control of your business',
+      headlinePrefix: 'Admin Systems & ',
+      headlineEm: 'Inventory Control',
+      paragraph: 'Stop guessing what is in stock or juggling spreadsheets and notebooks. We build admin dashboards made for your exact workflow: track what comes in, what goes out, and the real margin on every sale.',
+      features: [
+        { title: 'Smart Inventory', desc: 'Never lose a sale to an empty shelf. The system alerts you automatically when a product is running low.' },
+        { title: 'Real Costing & Reports', desc: 'See true profitability after labor, materials and shipping, so you know exactly how your business is doing.' },
+        { title: 'Secure Roles & Permissions', desc: 'Give each person the access they need: warehouse staff see inventory, sales sees the catalog, and you see everything.' }
+      ],
+      btnContact: 'Organize my business',
+      badgeTitle: 'Real Case',
+      imageAlt: 'Admin system for the Le Veston tailor shop built by Napsi Tek',
+      inventoryAlt: 'Inventory system for the Le Veston tailor shop built by Napsi Tek'
+    },
+    ai: {
+      eyebrow: 'The future is now',
+      headlinePrefix: 'AI ',
+      headlineEm: 'Automation',
+      paragraph: 'We connect your channels (like WhatsApp) to AI agents that answer questions and book appointments for you, 24/7.',
+      features: [
+        { title: '24/7 Customer Service', desc: 'Your customers get an instant reply at any hour: common questions answered and appointments booked without anyone on your team stepping in.' },
+        { title: 'Sentiment Analysis', desc: 'We understand what your customers want and how they feel, so replies and recommendations are truly personal.' }
+      ],
+      btnContact: 'I want to use AI'
+    }
   },
   methodology: {
     eyebrow: 'Napsi Tek Guarantees',
@@ -191,6 +296,60 @@ const en: typeof es = {
     headline: 'Tell us how you work today and we\'ll design the right solution',
     paragraph: 'Select the day and time that works best for a 20-minute video call. We analyze your operation and propose an efficient flow with no strings attached.'
   },
+  portfolio: {
+    eyebrow: 'Portfolio',
+    headline: 'Success stories and systems in production',
+    testimonialQuote: '"Napsi Tek helped us bring our groom-suit fitting schedule and our imported Italian fabric inventory into one place, and calculate the exact labor and material cost of every garment. The perfect operational fit."',
+    testimonialName: 'Le Veston',
+    testimonialRole: 'Premium Tailor Shop',
+    deliverables: [
+      { title: 'Web Design & Development', description: 'Premium website with a collections catalog, booking system and responsive design tailored to the tailor shop\'s brand identity.', alt: 'Le Veston website built by Napsi Tek' },
+      { title: 'Inventory System', description: 'Inventory dashboard tracking stock value, monthly usage, restock alerts and average cost per meter of fabric.', alt: 'Le Veston inventory system built by Napsi Tek' },
+      { title: 'Admin System', description: 'Complete admin platform with order management, production tracking and customer follow-up for the shop\'s daily operation.', alt: 'Le Veston admin system built by Napsi Tek' }
+    ]
+  },
+  booking: {
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    weekdays: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],
+    availability: 'Availability',
+    prevMonth: 'Previous month',
+    nextMonth: 'Next month',
+    availableTimes: 'Available Times',
+    timezoneNote: 'Colombia time (GMT-5)',
+    yourTime: 'your time',
+    loadingSlots: 'Checking real-time availability...',
+    noSlots: 'No times available for this date.',
+    contactDetails: 'Your Details',
+    nameLabel: 'Full Name',
+    namePlaceholder: 'e.g. Jane Smith',
+    phoneLabel: 'Phone / WhatsApp',
+    phonePlaceholder: 'e.g. +1 555 123 4567',
+    emailLabel: 'Email',
+    emailPlaceholder: 'you@company.com',
+    messageLabel: 'What would you like to solve? (optional)',
+    messagePlaceholder: 'e.g. I want customers to book appointments on WhatsApp without me having to reply.',
+    selectedDate: 'Selected Date',
+    selectTime: 'Pick a time',
+    selectTimeError: 'Please pick an available time.',
+    submit: 'Request Booking',
+    submitting: 'Booking on Google Calendar...',
+    successTitle: 'You\'re booked!',
+    successText: (day: number, month: string, time: string) => `Your discovery call on ${month} ${day} at ${time} (Colombia time) has been added to Google Calendar.`,
+    confirmWhatsapp: 'Confirm on WhatsApp',
+    bookAnother: 'Book another call',
+    genericError: 'We couldn\'t process your booking. Please try again.',
+    waMessage: (day: number, month: string, time: string, name: string) => `Hi Napsi Tek, I'd like to book a discovery call on ${month} ${day} at ${time} (Colombia time). My name is ${name}.`,
+    dayLabel: (day: number, month: string, year: number) => `${month} ${day}, ${year}`
+  },
+  footer: {
+    tagline: '© 2026 Napsi Tek — software for businesses.',
+    logoAlt: 'Napsi Tek Logo'
+  },
+  langBanner: {
+    text: 'Este sitio también está disponible en español.',
+    cta: 'Ver en español',
+    dismiss: 'Cerrar'
+  },
   seo: {
     siteName: 'Napsi Tek', ogLocale: 'en_US',
     home: { title: 'Napsi Tek — Software Development and AI Automation', description: 'We transform operational chaos into efficient systems.' },
@@ -198,7 +357,7 @@ const en: typeof es = {
     services: { title: 'Development and Automation Services | Napsi Tek', description: 'Discover our services: websites, custom systems, and AI automation.' },
     methodology: { title: 'Our Agile Methodology | Napsi Tek', description: 'Learn how we work step by step to guarantee the success of your software project.' },
     portfolio: { title: 'Success Stories Portfolio — Custom Solutions | Napsi Tek', description: 'Explore our projects and success stories.' },
-    contact: { title: 'Contact — Book a Diagnostic | Napsi Tek', description: 'Get in touch with Napsi Tek.' }
+    contact: { title: 'Contact — Book a Discovery Call | Napsi Tek', description: 'Get in touch with Napsi Tek.' }
   }
 }
 

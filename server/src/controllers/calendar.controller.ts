@@ -23,7 +23,7 @@ export class CalendarController {
 
   async createBooking(req: Request, res: Response): Promise<void> {
     try {
-      const { nombre, telefono, email, mensaje, date, time }: BookingRequest = req.body ?? {}
+      const { nombre, telefono, email, mensaje, idioma, date, time }: BookingRequest = req.body ?? {}
 
       if (!nombre || !telefono || !email || !date || !time) {
         res.status(400).json({ error: 'Todos los campos (nombre, telefono, email, date, time) son obligatorios' })
@@ -49,6 +49,7 @@ export class CalendarController {
         telefono: telefono.trim(),
         email: email.trim(),
         mensaje: mensaje?.trim() || undefined,
+        idioma: idioma === 'en' ? 'en' : 'es',
         date,
         time,
       })

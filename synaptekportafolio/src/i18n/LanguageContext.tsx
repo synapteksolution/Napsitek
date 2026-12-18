@@ -1,63 +1,56 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { translations, type Dict, type Lang } from './translations'
+import { langFromPath, localePath, pageFromPath, type PageKey } from './routes'
 
 const STORAGE_KEY = 'napsitek-lang'
 
 interface LanguageContextValue {
   lang: Lang
+  /** Cambia de idioma navegando a la misma página en el otro idioma. */
   setLang: (lang: Lang) => void
   t: Dict
+  /** URL de una página en el idioma actual. */
+  lp: (page: PageKey) => string
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
-function isLang(value: unknown): value is Lang {
-  return value === 'es' || value === 'en'
-}
-
 /**
- * Resuelve el idioma inicial, en orden de prioridad:
- * 1. Parámetro `?lang=` en la URL (links compartidos / hreflang)
- * 2. Preferencia guardada en localStorage
- * 3. Idioma por defecto (español)
+ * El idioma sale de la URL (/en/... = inglés), no de localStorage: así cada idioma
+ * tiene su propia URL indexable y los enlaces compartidos abren en el idioma correcto.
+ * Debe usarse dentro del Router.
  */
-function detectLang(): Lang {
-  const fromUrl = new URLSearchParams(window.location.search).get('lang')
-  if (isLang(fromUrl)) return fromUrl
-
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    if (isLang(stored)) return stored
-  } catch {
-    // localStorage puede no estar disponible (modo privado estricto)
-  }
-
-  // Por defecto, siempre español para que el SEO y los bots indexen en español primero
-  return 'es'
-}
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(detectLang)
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const lang = langFromPath(pathname)
 
-  const setLang = (next: Lang) => {
-    setLangState(next)
-    try {
-      localStorage.setItem(STORAGE_KEY, next)
-    } catch {
-      // sin persistencia, el idioma sigue funcionando en la sesión
-    }
-  }
+  const setLang = useCallback(
+    (next: Lang) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, next)
+      } catch {
+        // sin persistencia, el cambio funciona igual
+      }
+      if (next === lang) return
+      const page = pageFromPath(pathname) ?? 'home'
+      navigate(localePath(page, next))
+    },
+    [lang, pathname, navigate],
+  )
 
   // Mantener <html lang="..."> sincronizado (accesibilidad + SEO)
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
 
-  return (
-    <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] }}>
-      {children}
-    </LanguageContext.Provider>
+  const value = useMemo<LanguageContextValue>(
+    () => ({ lang, setLang, t: translations[lang], lp: (page) => localePath(page, lang) }),
+    [lang, setLang],
   )
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }
 
 export function useLanguage(): LanguageContextValue {
@@ -65,3 +58,5 @@ export function useLanguage(): LanguageContextValue {
   if (!ctx) throw new Error('useLanguage debe usarse dentro de <LanguageProvider>')
   return ctx
 }
+
+export { STORAGE_KEY as LANG_STORAGE_KEY }
