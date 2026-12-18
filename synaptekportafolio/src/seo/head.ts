@@ -5,7 +5,9 @@ import { SITE_URL } from '../i18n/site'
 export type SeoPage = PageKey | 'notFound'
 
 const SOCIAL = ['https://www.instagram.com/napsitek/', 'https://www.facebook.com/napsitek/']
-export const CONTACT_EMAIL = 'contacto@napsitek.com'
+// PENDIENTE: el sitio no muestra ningún correo de contacto. Si tienen uno (ej. hola@napsitek.com),
+// pónganlo aquí y se agregará a los datos estructurados para Google.
+export const CONTACT_EMAIL = ''
 
 function esc(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -33,7 +35,7 @@ export function buildJsonLd(lang: Lang): object {
         logo: `${SITE_URL}/icon-512.png`,
         image: `${SITE_URL}${t.seo.ogImage}`,
         description: t.seo.home.description,
-        email: CONTACT_EMAIL,
+        ...(CONTACT_EMAIL ? { email: CONTACT_EMAIL } : {}),
         telephone: `+${WA_PHONE}`,
         address: {
           '@type': 'PostalAddress',
