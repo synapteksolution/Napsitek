@@ -5,6 +5,7 @@ import { toDateString } from '../lib/storeTime'
 import { fetchAvailability, createBooking, type TimeSlot } from '../services/bookingApi'
 import { Link } from 'react-router-dom'
 import { waLink as buildWaLink } from '../i18n/translations'
+import { trackEvent } from '../analytics'
 import { useLanguage } from '../i18n/LanguageContext'
 
 /**
@@ -130,6 +131,7 @@ function BookingWidget() {
     setSubmitting(false)
 
     if (res.success) {
+      trackEvent('generate_lead', { method: 'booking_form', language: lang })
       setSubmitted(true)
     } else {
       // Los mensajes del backend están en español; en inglés mostramos uno genérico.
