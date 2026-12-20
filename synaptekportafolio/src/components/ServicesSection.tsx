@@ -6,8 +6,8 @@ export function ServicesSection() {
     <section id="servicios" className="py-24 bg-[var(--ink-900)] relative overflow-hidden flex flex-col gap-32">
       {/* BACKGROUND IMAGE CON OVERLAY */}
       <div 
-        className="absolute inset-0 z-0 opacity-15 pointer-events-none"
-        style={{ backgroundImage: 'url("/images/fondo.png")', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}
+        className="absolute inset-0 z-0 opacity-15 pointer-events-none md:bg-fixed"
+        style={{ backgroundImage: 'url("/images/opt/fondo.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }}
       ></div>
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-[var(--ink-900)] via-[var(--ink-900)]/90 to-[var(--ink-900)] pointer-events-none"></div>
 
@@ -67,7 +67,10 @@ export function ServicesSection() {
           <div className="relative group perspective-1000">
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--ink-900)] via-transparent to-transparent z-10 bottom-0 h-full pointer-events-none"></div>
             <img 
-              src="/images/leveston/PAGINALEVESTON+.png" 
+              src="/images/opt/leveston-pagina-web.webp"
+              width={1600}
+              height={760}
+              decoding="async" 
               alt="Página web de Le Veston desarrollada por Synaptek"
               className="w-full h-auto object-contain rounded-2xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)] border border-gray-800 transform transition-transform duration-700 group-hover:rotate-y-[5deg] group-hover:rotate-x-[2deg] group-hover:scale-[1.02]"
               loading="lazy"
@@ -85,7 +88,10 @@ export function ServicesSection() {
           <div className="relative group perspective-1000 order-2 lg:order-1">
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--ink-900)] via-transparent to-transparent z-10 bottom-0 h-full pointer-events-none"></div>
             <img 
-              src="/images/Pasarela de pagos.png" 
+              src="/images/opt/pasarela-de-pagos.webp"
+              width={1052}
+              height={813}
+              decoding="async" 
               alt="Interfaz de pasarela de pagos integrada por Napsi Tek"
               className="w-full h-auto rounded-2xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)] border border-gray-800 transform transition-transform duration-700 group-hover:rotate-y-[-5deg] group-hover:rotate-x-[2deg] group-hover:scale-[1.02]"
               loading="lazy"
@@ -203,7 +209,10 @@ export function ServicesSection() {
           <div className="relative space-y-6">
             <div className="relative group">
               <img 
-                src="/images/sistemasadministrativos.png" 
+                src="/images/opt/sistema-administrativo.webp"
+              width={1595}
+              height={882}
+              decoding="async" 
                 alt="Sistema administrativo desarrollado por Synaptek"
                 className="w-full h-auto object-contain rounded-2xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)] border border-gray-800 transition-transform duration-700 group-hover:scale-[1.02]"
                 loading="lazy"
@@ -221,7 +230,10 @@ export function ServicesSection() {
             </div>
             <div className="group">
               <img 
-                src="/leveston inventarios.png" 
+                src="/images/opt/leveston-inventario.webp"
+              width={1600}
+              height={866}
+              decoding="async" 
                 alt="Sistema de inventario de Le Veston desarrollado por Synaptek"
                 className="w-full h-auto object-contain rounded-2xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)] border border-gray-800 transition-transform duration-700 group-hover:scale-[1.02]"
                 loading="lazy"

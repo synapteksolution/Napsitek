@@ -8,8 +8,8 @@ export function AboutSection() {
     <section id="sobre-nosotros" className="py-24 relative overflow-hidden bg-[var(--ink-900)]">
       {/* BACKGROUND IMAGE CON OVERLAY */}
       <div 
-        className="absolute inset-0 z-0 opacity-15 pointer-events-none"
-        style={{ backgroundImage: 'url("/images/fondo.png")', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}
+        className="absolute inset-0 z-0 opacity-15 pointer-events-none md:bg-fixed"
+        style={{ backgroundImage: 'url("/images/opt/fondo.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }}
       ></div>
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-[var(--ink-900)] via-[var(--ink-900)]/90 to-[var(--ink-900)] pointer-events-none"></div>
 

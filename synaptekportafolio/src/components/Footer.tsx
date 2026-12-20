@@ -6,7 +6,10 @@ export default function Footer() {
     <footer>
       <div className="wrap">
         <Link to="/" className="logo flex items-center font-sans font-bold text-[15px] tracking-tight text-[var(--paper)]">
-          <img src="/images/logo2.jpeg" alt="Napsi Tek Logo" className="h-14 w-14 object-cover rounded-full border border-gray-700" />
+          <img src="/images/opt/logo-128.webp"
+              width={128}
+              height={128}
+              decoding="async" alt="Napsi Tek Logo" className="h-14 w-14 object-cover rounded-full border border-gray-700" />
         </Link>
         <div className="flinks flex gap-6 mt-6 md:mt-0">
           <Link to="/sobre-nosotros" className="hover:text-[var(--moss)] transition-colors">Sobre nosotros</Link>

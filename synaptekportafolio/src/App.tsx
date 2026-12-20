@@ -3,7 +3,6 @@ import './styles/App.css'
 import Navbar from './components/Navbar';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
-import Preloader from './components/Preloader';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { SEOUpdater } from './components/SEOUpdater';
 
@@ -19,7 +18,6 @@ function App() {
     <LanguageProvider>
       <Router>
         <SEOUpdater />
-        <Preloader />
         <div className="flex flex-col min-h-screen bg-[var(--ink-900)] text-[var(--paper)] overflow-x-hidden">
           <Navbar />
 

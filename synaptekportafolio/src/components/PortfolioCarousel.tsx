@@ -3,11 +3,11 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const slides = [
   {
-    image: '/images/leveston/PAGINALEVESTON+.png',
+    image: '/images/opt/leveston-pagina-web.webp',
     caption: 'Página Web — Le Veston'
   },
   {
-    image: '/leveston inventarios.png',
+    image: '/images/opt/leveston-inventario.webp',
     caption: 'Sistema de Inventario — Le Veston'
   }
 ]
