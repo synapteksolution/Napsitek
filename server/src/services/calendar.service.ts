@@ -125,7 +125,7 @@ export class CalendarService {
 
       const eventRequestBody = {
         summary: `Diagnóstico Napsi Tek - ${booking.nombre}`,
-        description: `Cita solicitada desde el sitio web.\n\nNombre: ${booking.nombre}\nTeléfono/WhatsApp: ${booking.telefono}\nCorreo: ${booking.email}`,
+        description: `Cita solicitada desde el sitio web.\n\nNombre: ${booking.nombre}\nTeléfono/WhatsApp: ${booking.telefono}\nCorreo: ${booking.email}${booking.mensaje ? `\n\nQué quiere resolver:\n${booking.mensaje}` : ''}`,
         start: {
           dateTime: startDateTime.toISOString(),
           timeZone: config.google.timeZone,

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { waLink } from "../i18n/translations"
 
 export default function Footer() {
   return (
@@ -11,7 +12,7 @@ export default function Footer() {
           <Link to="/sobre-nosotros" className="hover:text-[var(--moss)] transition-colors">Sobre nosotros</Link>
           <Link to="/servicios" className="hover:text-[var(--moss)] transition-colors">Servicios</Link>
           <Link to="/portafolio" className="hover:text-[var(--moss)] transition-colors">Portafolio</Link>
-          <a href="https://wa.me/message/XRT5KYQZT64ZP1" target="_blank" rel="noreferrer" className="text-[#25D366] hover:text-[#20b858] font-bold transition-colors">WhatsApp</a>
+          <a href={waLink()} target="_blank" rel="noreferrer" className="text-[#25D366] hover:text-[#20b858] font-bold transition-colors">WhatsApp</a>
           <Link to="/contacto" className="hover:text-[var(--moss)] transition-colors">Contacto</Link>
         </div>
         <span>© 2026 Napsi Tek — software para negocios.</span>

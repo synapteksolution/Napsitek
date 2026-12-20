@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ShoppingBag, CreditCard, Zap, TrendingUp, BarChart3, PackageSearch, ShieldCheck, ExternalLink } from 'lucide-react'
 
 export function ServicesSection() {
@@ -51,10 +52,10 @@ export function ServicesSection() {
             </div>
 
             <div className="mt-10 flex flex-wrap gap-4 items-center">
-              <a href="#contacto" className="inline-flex items-center gap-2 bg-blue-500 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-600 transition-colors duration-300">
+              <Link to="/contacto" className="inline-flex items-center gap-2 bg-blue-500 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-600 transition-colors duration-300">
                 Mejorar mi presencia web
                 <TrendingUp className="w-4 h-4" />
-              </a>
+              </Link>
               <a href="https://landingpageproducto.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent border-2 border-blue-500/50 text-blue-400 font-bold py-3 px-8 rounded-full hover:bg-blue-500/10 transition-colors duration-300">
                 Ver ejemplo en vivo
                 <ExternalLink className="w-4 h-4" />
@@ -134,10 +135,10 @@ export function ServicesSection() {
             </div>
 
             <div className="mt-10">
-              <a href="#contacto" className="inline-flex items-center gap-2 bg-white text-[var(--ink-900)] font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-transform hover:scale-105 duration-300">
+              <Link to="/contacto" className="inline-flex items-center gap-2 bg-white text-[var(--ink-900)] font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-transform hover:scale-105 duration-300">
                 Quiero vender en automático
                 <TrendingUp className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </div>
           
@@ -191,10 +192,10 @@ export function ServicesSection() {
             </div>
 
             <div className="mt-10">
-              <a href="#contacto" className="inline-flex items-center gap-2 bg-[var(--ochre)] text-white font-bold py-3 px-8 rounded-full hover:bg-[var(--ochre-light)] transition-colors duration-300">
+              <Link to="/contacto" className="inline-flex items-center gap-2 bg-[var(--ochre)] text-white font-bold py-3 px-8 rounded-full hover:bg-[var(--ochre-light)] transition-colors duration-300">
                 Organizar mi negocio
                 <TrendingUp className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </div>
 

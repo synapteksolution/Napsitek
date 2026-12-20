@@ -7,6 +7,7 @@ export interface BookingPayload {
   nombre: string
   telefono: string
   email: string
+  mensaje?: string // Qué quiere resolver el prospecto (opcional)
   date: string // YYYY-MM-DD
   time: string // HH:mm
 }
