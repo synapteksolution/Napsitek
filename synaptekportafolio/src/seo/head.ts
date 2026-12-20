@@ -17,8 +17,24 @@ function esc(value: string): string {
  * Datos estructurados (schema.org) para que Google entienda quiénes son, qué venden
  * y dónde atienden. Solo usa datos que ya están públicos en el sitio.
  */
-export function buildJsonLd(lang: Lang): object {
+export function buildJsonLd(lang: Lang, page?: SeoPage): object {
   const t = translations[lang]
+  // Las preguntas frecuentes se muestran en la portada y en servicios
+  const faqNode =
+    page === 'home' || page === 'services'
+      ? [
+          {
+            '@type': 'FAQPage',
+            '@id': `${SITE_URL}${localePath(page, lang)}#faq`,
+            inLanguage: lang,
+            mainEntity: t.faq.items.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: item.a },
+            })),
+          },
+        ]
+      : []
   const s = t.services
   const offer = (name: string, description: string) => ({
     '@type': 'Offer',
@@ -65,6 +81,7 @@ export function buildJsonLd(lang: Lang): object {
         inLanguage: ['es', 'en'],
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
+      ...faqNode,
     ],
   }
 }
@@ -101,7 +118,7 @@ export function buildHeadTags(page: SeoPage, lang: Lang): string {
       `<link rel="alternate" hreflang="es" href="${SITE_URL + localePath(page, 'es')}" />`,
       `<link rel="alternate" hreflang="en" href="${SITE_URL + localePath(page, 'en')}" />`,
       `<link rel="alternate" hreflang="x-default" href="${SITE_URL + localePath(page, 'es')}" />`,
-      `<script type="application/ld+json">${JSON.stringify(buildJsonLd(lang)).replace(/</g, '\\u003c')}</script>`,
+      `<script type="application/ld+json">${JSON.stringify(buildJsonLd(lang, page)).replace(/</g, '\\u003c')}</script>`,
     )
   }
   return tags.join('\n    ')
