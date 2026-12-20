@@ -25,7 +25,26 @@ function localTimeHint(dateStr: string, time: string, locale: string): string | 
   }
 }
 
+/**
+ * El calendario depende de la fecha y zona horaria del visitante, así que no se
+ * prerenderiza: en el HTML estático va un espacio reservado del mismo tamaño y el
+ * calendario real aparece al cargar el JavaScript (evita errores de hidratación).
+ */
 export function BookingSection() {
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  if (!mounted) {
+    return (
+      <div
+        aria-busy="true"
+        className="w-full max-w-5xl mx-auto bg-[var(--ink-900)] border border-white/20 rounded-xl shadow-2xl min-h-[560px]"
+      />
+    )
+  }
+  return <BookingWidget />
+}
+
+function BookingWidget() {
   const { t, lang } = useLanguage()
   const b = t.booking
   const MONTHS = b.months

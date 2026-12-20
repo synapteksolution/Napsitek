@@ -31,6 +31,8 @@ const es = {
     ]
   },
   services: {
+    pageTitle: 'Desarrollo de software y automatización con IA',
+    pageIntro: 'Páginas web, tiendas online, sistemas a la medida y agentes de inteligencia artificial para negocios de cualquier país, en español o en inglés.',
     web: {
       eyebrow: 'Tu vitrina digital 24/7',
       headlinePrefix: 'Páginas Web y ',
@@ -177,13 +179,19 @@ const es = {
     dismiss: 'Close'
   },
   seo: {
-    siteName: 'Napsi Tek', ogLocale: 'es_CO',
-    home: { title: 'Napsi Tek — Desarrollo de Software y Automatización con IA', description: 'Transformamos el caos operativo en sistemas eficientes.' },
-    about: { title: 'Sobre Nosotros — Innovación y Tecnología | Napsi Tek', description: 'Conoce cómo en Napsi Tek diseñamos herramientas robustas y personalizadas.' },
-    services: { title: 'Servicios de Desarrollo y Automatización | Napsi Tek', description: 'Descubre nuestros servicios de páginas web, sistemas a la medida y automatización con IA.' },
-    methodology: { title: 'Nuestra Metodología Ágil | Napsi Tek', description: 'Conoce cómo trabajamos paso a paso para garantizar el éxito de tu proyecto de software.' },
-    portfolio: { title: 'Portafolio de Casos de Éxito — Soluciones a Medida | Napsi Tek', description: 'Explora nuestros proyectos y casos de éxito.' },
-    contact: { title: 'Contacto — Agenda un Diagnóstico | Napsi Tek', description: 'Ponte en contacto con Napsi Tek.' }
+    siteName: 'Napsi Tek', ogLocale: 'es_CO', ogImage: '/og-image-es.png', ogImageAlt: 'Napsi Tek: software a medida y automatización con IA para negocios',
+    home: { title: 'Napsi Tek | Software a medida y automatización con IA', description: 'Páginas web, sistemas de inventario y agendamiento, y agentes de IA para WhatsApp. Pago contra entrega por sprints. Desde Cali para Colombia y el mundo.' },
+    about: { title: 'Sobre Napsi Tek | Software hecho para tu operación real', description: 'No vendemos plantillas: creamos páginas web, sistemas y automatizaciones a la medida de cómo trabaja tu negocio, con soporte continuo.' },
+    services: { title: 'Servicios: páginas web, sistemas e IA | Napsi Tek', description: 'Páginas web y landing pages, tiendas online con pasarela de pagos, sistemas de inventario y agentes de IA que atienden y agendan por WhatsApp 24/7.' },
+    methodology: { title: 'Cómo trabajamos: sprints con pago contra entrega | Napsi Tek', description: 'Requerimientos antes de cotizar, sprints de costo fijo, pagas solo lo que ves funcionando, último sprint gratis, 3 meses de soporte y el código es tuyo.' },
+    portfolio: { title: 'Portafolio y casos de éxito | Napsi Tek', description: 'Mira proyectos reales en producción: página web, sistema de inventario y sistema administrativo para la sastrería Le Veston.' },
+    contact: { title: 'Agenda un diagnóstico de 20 min sin compromiso | Napsi Tek', description: 'Elige día y hora para una videollamada de 20 minutos. Analizamos cómo trabajas hoy y te proponemos una solución, sin compromiso.' },
+    notFound: { title: 'Página no encontrada | Napsi Tek', description: 'La página que buscas no existe.' }
+  },
+  notFound: {
+    title: 'No encontramos esta página',
+    text: 'Puede que el enlace esté mal escrito o que la página se haya movido.',
+    cta: 'Volver al inicio'
   }
 }
 
@@ -206,6 +214,8 @@ const en: typeof es = {
     ]
   },
   services: {
+    pageTitle: 'Software Development & AI Automation',
+    pageIntro: 'Websites, online stores, custom systems and AI agents for businesses anywhere, in English or Spanish.',
     web: {
       eyebrow: 'Your 24/7 digital storefront',
       headlinePrefix: 'Websites & ',
@@ -351,13 +361,19 @@ const en: typeof es = {
     dismiss: 'Cerrar'
   },
   seo: {
-    siteName: 'Napsi Tek', ogLocale: 'en_US',
-    home: { title: 'Napsi Tek — Software Development and AI Automation', description: 'We transform operational chaos into efficient systems.' },
-    about: { title: 'About Us — Innovation and Technology | Napsi Tek', description: 'Learn how at Napsi Tek we design robust, custom tools.' },
-    services: { title: 'Development and Automation Services | Napsi Tek', description: 'Discover our services: websites, custom systems, and AI automation.' },
-    methodology: { title: 'Our Agile Methodology | Napsi Tek', description: 'Learn how we work step by step to guarantee the success of your software project.' },
-    portfolio: { title: 'Success Stories Portfolio — Custom Solutions | Napsi Tek', description: 'Explore our projects and success stories.' },
-    contact: { title: 'Contact — Book a Discovery Call | Napsi Tek', description: 'Get in touch with Napsi Tek.' }
+    siteName: 'Napsi Tek', ogLocale: 'en_US', ogImage: '/og-image-en.png', ogImageAlt: 'Napsi Tek: custom software and AI automation for businesses',
+    home: { title: 'Napsi Tek | Custom Software & AI Automation Agency', description: 'Websites, inventory and booking systems, and AI agents for WhatsApp. Fixed-price sprints, pay only for what you see working. Bilingual team in Colombia.' },
+    about: { title: 'About Napsi Tek | Software built around how you work', description: 'No rigid templates: we build websites, systems and automations tailored to how your business actually runs, with ongoing support.' },
+    services: { title: 'Services: Websites, Custom Systems & AI | Napsi Tek', description: 'Websites and landing pages, online stores with payments, inventory systems, and AI agents that answer and book appointments on WhatsApp 24/7.' },
+    methodology: { title: 'How We Work: Fixed-Price Sprints | Napsi Tek', description: 'Requirements before quoting, fixed-cost sprints, pay only for working software, a free final sprint, 3 months of support, and you own the code.' },
+    portfolio: { title: 'Portfolio & Case Studies | Napsi Tek', description: 'See real projects in production: website, inventory system and admin system for the Le Veston tailor shop.' },
+    contact: { title: 'Book a 20-Min Discovery Call | Napsi Tek', description: 'Pick a day and time for a 20-minute video call. We review how you work today and propose a solution, no strings attached.' },
+    notFound: { title: 'Page not found | Napsi Tek', description: 'The page you are looking for does not exist.' }
+  },
+  notFound: {
+    title: 'We couldn\'t find this page',
+    text: 'The link may be mistyped, or the page may have moved.',
+    cta: 'Back to home'
   }
 }
 

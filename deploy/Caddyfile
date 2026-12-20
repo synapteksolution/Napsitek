@@ -22,7 +22,8 @@ napsitek.com {
 	header @media Cache-Control "public, max-age=604800"
 
 	# HTML siempre revalidado, para que cada despliegue se vea de inmediato
-	@html path / *.html
+	# (rutas sin extensión como /servicios o /en/about, y archivos .html)
+	@html path_regexp ^/([^.]*|.*\.html)$
 	header @html Cache-Control "no-cache"
 
 	# Reverse proxy for backend API
@@ -30,10 +31,21 @@ napsitek.com {
 		reverse_proxy localhost:3003
 	}
 
-	# SPA fallback: serve index.html for any route not matching a file
-	try_files {path} /index.html
+	# Cada página ya viene prerenderizada en <ruta>/index.html (ver scripts/prerender.mjs).
+	# Una ruta que no existe responde 404 de verdad (antes respondía 200 con la portada,
+	# lo que Google trata como "soft 404" y diluye el sitio).
+	handle {
+		try_files {path} {path}/index.html
+		file_server
+	}
 
-	file_server
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server
+		}
+	}
 }
 
 # Redirect www to apex
