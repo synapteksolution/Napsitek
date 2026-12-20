@@ -8,6 +8,7 @@ export interface BookingPayload {
   telefono: string
   email: string
   mensaje?: string // Qué quiere resolver el prospecto (opcional)
+  idioma?: 'es' | 'en' // Idioma en que navegaba, para preparar la llamada
   date: string // YYYY-MM-DD
   time: string // HH:mm
 }

@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../i18n/LanguageContext'
 import { ShoppingBag, CreditCard, Zap, TrendingUp, BarChart3, PackageSearch, ShieldCheck, ExternalLink } from 'lucide-react'
 
 export function ServicesSection() {
+  const { t, lp } = useLanguage()
+  const { web, ecommerce, systems } = t.services
+
   return (
     <section id="servicios" className="py-24 bg-[var(--ink-900)] relative overflow-hidden flex flex-col gap-32">
       {/* BACKGROUND IMAGE CON OVERLAY */}
@@ -21,12 +25,12 @@ export function ServicesSection() {
           
           {/* Left Column: Text & Value Prop */}
           <div>
-            <span className="eyebrow text-blue-400 font-bold tracking-[0.2em] uppercase text-xs">Tu vitrina digital 24/7</span>
+            <span className="eyebrow text-blue-400 font-bold tracking-[0.2em] uppercase text-xs">{web.eyebrow}</span>
             <h2 className="text-4xl lg:text-5xl font-bold mt-4 mb-6 text-white leading-tight">
-              Páginas Web y <span className="text-blue-400">Landing Pages</span>
+              {web.headlinePrefix}<span className="text-blue-400">{web.headlineEm}</span>
             </h2>
             <p className="text-gray-300 text-lg mb-8 leading-relaxed">
-              La primera impresión es la que cuenta. Diseñamos páginas web profesionales, ultrarrápidas y optimizadas para celulares, que transmiten confianza y convierten visitantes ocasionales en clientes recurrentes.
+              {web.paragraph}
             </p>
 
             <div className="space-y-6">
@@ -35,8 +39,8 @@ export function ServicesSection() {
                   <Zap className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-lg">Velocidad y Posicionamiento (SEO)</h3>
-                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">Aparece en Google. Construimos sitios optimizados para cargar en milisegundos, mejorando tu visibilidad y reteniendo la atención del cliente.</p>
+                  <h3 className="text-white font-bold text-lg">{web.features[0].title}</h3>
+                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">{web.features[0].desc}</p>
                 </div>
               </div>
 
@@ -45,19 +49,19 @@ export function ServicesSection() {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-lg">Diseño Premium y Corporativo</h3>
-                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">Adaptamos la identidad gráfica de tu negocio a un entorno digital moderno, asegurando que tu marca se perciba con el mayor nivel de profesionalismo.</p>
+                  <h3 className="text-white font-bold text-lg">{web.features[1].title}</h3>
+                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">{web.features[1].desc}</p>
                 </div>
               </div>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-4 items-center">
-              <Link to="/contacto" className="inline-flex items-center gap-2 bg-blue-500 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-600 transition-colors duration-300">
-                Mejorar mi presencia web
+              <Link to={lp('contact')} className="inline-flex items-center gap-2 bg-blue-500 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-600 transition-colors duration-300">
+                {web.btnContact}
                 <TrendingUp className="w-4 h-4" />
               </Link>
               <a href="https://landingpageproducto.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent border-2 border-blue-500/50 text-blue-400 font-bold py-3 px-8 rounded-full hover:bg-blue-500/10 transition-colors duration-300">
-                Ver ejemplo en vivo
+                {web.btnDemo}
                 <ExternalLink className="w-4 h-4" />
               </a>
             </div>
@@ -71,7 +75,7 @@ export function ServicesSection() {
               width={1600}
               height={760}
               decoding="async" 
-              alt="Página web de Le Veston desarrollada por Synaptek"
+              alt={web.imageAlt}
               className="w-full h-auto object-contain rounded-2xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)] border border-gray-800 transform transition-transform duration-700 group-hover:rotate-y-[5deg] group-hover:rotate-x-[2deg] group-hover:scale-[1.02]"
               loading="lazy"
             />
@@ -92,7 +96,7 @@ export function ServicesSection() {
               width={1052}
               height={813}
               decoding="async" 
-              alt="Interfaz de pasarela de pagos integrada por Napsi Tek"
+              alt={ecommerce.imageAlt}
               className="w-full h-auto rounded-2xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)] border border-gray-800 transform transition-transform duration-700 group-hover:rotate-y-[-5deg] group-hover:rotate-x-[2deg] group-hover:scale-[1.02]"
               loading="lazy"
             />
@@ -102,20 +106,20 @@ export function ServicesSection() {
                 <CreditCard className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-white font-bold text-sm">Pago Confirmado</p>
-                <p className="text-green-400 text-xs font-medium">+$120,000 COP</p>
+                <p className="text-white font-bold text-sm">{ecommerce.badgeTitle}</p>
+                <p className="text-green-400 text-xs font-medium">{ecommerce.badgeAmount}</p>
               </div>
             </div>
           </div>
 
           {/* Right Column: Text & Value Prop */}
           <div className="order-1 lg:order-2">
-            <span className="eyebrow text-[var(--moss)] font-bold tracking-[0.2em] uppercase text-xs">Vende 24/7 sin esfuerzo</span>
+            <span className="eyebrow text-[var(--moss)] font-bold tracking-[0.2em] uppercase text-xs">{ecommerce.eyebrow}</span>
             <h2 className="text-4xl lg:text-5xl font-bold mt-4 mb-6 text-white leading-tight">
-              Tu propio ecosistema de <span className="text-[var(--moss)]">ventas online</span>
+              {ecommerce.headlinePrefix}<span className="text-[var(--moss)]">{ecommerce.headlineEm}</span>
             </h2>
             <p className="text-gray-300 text-lg mb-8 leading-relaxed">
-              Ya no dependas solo de mensajes por WhatsApp para cerrar una venta. Diseñamos tiendas en línea y páginas web de alta conversión que funcionan en piloto automático. Cobras directo a tu cuenta bancaria, sin intermediarios complicados.
+              {ecommerce.paragraph}
             </p>
 
             <div className="space-y-6">
@@ -124,8 +128,8 @@ export function ServicesSection() {
                   <CreditCard className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-lg">Pasarelas de Pago Integradas</h3>
-                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">Conectamos Wompi, MercadoPago, ePayco o Stripe directo a tu web. Tus clientes pagan con tarjeta, PSE o transferencia en un par de clics.</p>
+                  <h3 className="text-white font-bold text-lg">{ecommerce.features[0].title}</h3>
+                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">{ecommerce.features[0].desc}</p>
                 </div>
               </div>
 
@@ -134,15 +138,15 @@ export function ServicesSection() {
                   <ShoppingBag className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-lg">E-Commerce a tu medida</h3>
-                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">Catálogos rápidos, carritos de compra optimizados para celular y gestión de inventario conectada a tu bodega física.</p>
+                  <h3 className="text-white font-bold text-lg">{ecommerce.features[1].title}</h3>
+                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">{ecommerce.features[1].desc}</p>
                 </div>
               </div>
             </div>
 
             <div className="mt-10">
-              <Link to="/contacto" className="inline-flex items-center gap-2 bg-white text-[var(--ink-900)] font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-transform hover:scale-105 duration-300">
-                Quiero vender en automático
+              <Link to={lp('contact')} className="inline-flex items-center gap-2 bg-white text-[var(--ink-900)] font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-transform hover:scale-105 duration-300">
+                {ecommerce.btnContact}
                 <TrendingUp className="w-4 h-4" />
               </Link>
             </div>
@@ -157,12 +161,12 @@ export function ServicesSection() {
           
           {/* Left Column: Text & Value Prop */}
           <div>
-            <span className="eyebrow text-[var(--ochre)] font-bold tracking-[0.2em] uppercase text-xs">Control total de tu negocio</span>
+            <span className="eyebrow text-[var(--ochre)] font-bold tracking-[0.2em] uppercase text-xs">{systems.eyebrow}</span>
             <h2 className="text-4xl lg:text-5xl font-bold mt-4 mb-6 text-white leading-tight">
-              Sistemas Administrativos y <span className="text-[var(--ochre)]">Control de Inventario</span>
+              {systems.headlinePrefix}<span className="text-[var(--ochre)]">{systems.headlineEm}</span>
             </h2>
             <p className="text-gray-300 text-lg mb-8 leading-relaxed">
-              Deja de adivinar qué tienes en bodega o usar Excel y libretas de papel. Desarrollamos paneles de administración hechos exactamente para tu flujo de trabajo: controlas lo que entra, lo que sale y calculas el margen real de cada venta.
+              {systems.paragraph}
             </p>
 
             <div className="space-y-6">
@@ -171,8 +175,8 @@ export function ServicesSection() {
                   <PackageSearch className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-lg">Inventario inteligente</h3>
-                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">No pierdas ventas por falta de stock. El sistema alerta automáticamente cuando un producto está por agotarse o requiere reposición.</p>
+                  <h3 className="text-white font-bold text-lg">{systems.features[0].title}</h3>
+                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">{systems.features[0].desc}</p>
                 </div>
               </div>
 
@@ -181,8 +185,8 @@ export function ServicesSection() {
                   <BarChart3 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-lg">Reportes y Costeos Reales</h3>
-                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">Calcula la rentabilidad real descontando mano de obra, insumos y envíos. Sabrás exactamente qué tan rentable es tu operación.</p>
+                  <h3 className="text-white font-bold text-lg">{systems.features[1].title}</h3>
+                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">{systems.features[1].desc}</p>
                 </div>
               </div>
 
@@ -191,15 +195,15 @@ export function ServicesSection() {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-lg">Roles y Accesos Seguros</h3>
-                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">Asigna permisos por usuario: el bodeguero solo ve inventario, tu equipo de ventas solo ve el catálogo y tú, como dueño, controlas todo el panorama.</p>
+                  <h3 className="text-white font-bold text-lg">{systems.features[2].title}</h3>
+                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">{systems.features[2].desc}</p>
                 </div>
               </div>
             </div>
 
             <div className="mt-10">
-              <Link to="/contacto" className="inline-flex items-center gap-2 bg-[var(--ochre)] text-white font-bold py-3 px-8 rounded-full hover:bg-[var(--ochre-light)] transition-colors duration-300">
-                Organizar mi negocio
+              <Link to={lp('contact')} className="inline-flex items-center gap-2 bg-[var(--ochre)] text-white font-bold py-3 px-8 rounded-full hover:bg-[var(--ochre-light)] transition-colors duration-300">
+                {systems.btnContact}
                 <TrendingUp className="w-4 h-4" />
               </Link>
             </div>
@@ -213,7 +217,7 @@ export function ServicesSection() {
               width={1595}
               height={882}
               decoding="async" 
-                alt="Sistema administrativo desarrollado por Synaptek"
+                alt={systems.imageAlt}
                 className="w-full h-auto object-contain rounded-2xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)] border border-gray-800 transition-transform duration-700 group-hover:scale-[1.02]"
                 loading="lazy"
               />
@@ -223,7 +227,7 @@ export function ServicesSection() {
                   <BarChart3 className="w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-white font-bold text-sm">Caso Real</p>
+                  <p className="text-white font-bold text-sm">{systems.badgeTitle}</p>
                   <p className="text-[var(--ochre)] text-xs font-medium">Le Veston</p>
                 </div>
               </div>
@@ -234,7 +238,7 @@ export function ServicesSection() {
               width={1600}
               height={866}
               decoding="async" 
-                alt="Sistema de inventario de Le Veston desarrollado por Synaptek"
+                alt={systems.inventoryAlt}
                 className="w-full h-auto object-contain rounded-2xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)] border border-gray-800 transition-transform duration-700 group-hover:scale-[1.02]"
                 loading="lazy"
               />

@@ -124,8 +124,8 @@ export class CalendarService {
       const endDateTime = new Date(startDateTime.getTime() + 30 * 60 * 1000) // 30 mins
 
       const eventRequestBody = {
-        summary: `Diagnóstico Napsi Tek - ${booking.nombre}`,
-        description: `Cita solicitada desde el sitio web.\n\nNombre: ${booking.nombre}\nTeléfono/WhatsApp: ${booking.telefono}\nCorreo: ${booking.email}${booking.mensaje ? `\n\nQué quiere resolver:\n${booking.mensaje}` : ''}`,
+        summary: `${booking.idioma === 'en' ? '[EN] ' : ''}Diagnóstico Napsi Tek - ${booking.nombre}`,
+        description: `Cita solicitada desde el sitio web${booking.idioma === 'en' ? ' en inglés (hacer la llamada en inglés)' : ''}.\n\nNombre: ${booking.nombre}\nTeléfono/WhatsApp: ${booking.telefono}\nCorreo: ${booking.email}${booking.mensaje ? `\n\nQué quiere resolver:\n${booking.mensaje}` : ''}`,
         start: {
           dateTime: startDateTime.toISOString(),
           timeZone: config.google.timeZone,

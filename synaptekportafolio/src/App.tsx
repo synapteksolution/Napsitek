@@ -1,10 +1,12 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, type ComponentType } from 'react'
 import './styles/App.css'
 import Navbar from './components/Navbar';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { SEOUpdater } from './components/SEOUpdater';
+import LanguageBanner from './components/LanguageBanner';
+import { ROUTES, LANGS, type PageKey } from './i18n/routes';
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
@@ -13,23 +15,33 @@ const MethodologyPage = lazy(() => import('./pages/MethodologyPage'));
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 
+const PAGES: Record<PageKey, ComponentType> = {
+  home: Home,
+  about: About,
+  services: ServicesPage,
+  methodology: MethodologyPage,
+  portfolio: PortfolioPage,
+  contact: ContactPage,
+}
+
 function App() {
   return (
-    <LanguageProvider>
-      <Router>
+    <Router>
+      <LanguageProvider>
         <SEOUpdater />
         <div className="flex flex-col min-h-screen bg-[var(--ink-900)] text-[var(--paper)] overflow-x-hidden">
           <Navbar />
+          <LanguageBanner />
 
           <div className="flex-1 flex flex-col w-full">
-            <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-[var(--paper-dim)]">Cargando…</div>}>
+            <Suspense fallback={<div className="min-h-screen" />}>
               <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/sobre-nosotros" element={<About />} />
-                <Route path="/servicios" element={<ServicesPage />} />
-                <Route path="/metodologia" element={<MethodologyPage />} />
-                <Route path="/portafolio" element={<PortfolioPage />} />
-                <Route path="/contacto" element={<ContactPage />} />
+                {(Object.keys(PAGES) as PageKey[]).flatMap((page) =>
+                  LANGS.map((lang) => {
+                    const Page = PAGES[page]
+                    return <Route key={`${page}-${lang}`} path={ROUTES[page][lang]} element={<Page />} />
+                  }),
+                )}
                 <Route path="/*" element={<Home />} />
               </Routes>
             </Suspense>
@@ -37,8 +49,8 @@ function App() {
 
           <Footer />
         </div>
-      </Router>
-    </LanguageProvider>
+      </LanguageProvider>
+    </Router>
   )
 }
 
