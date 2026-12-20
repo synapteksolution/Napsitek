@@ -44,6 +44,7 @@ for (const key of PAGE_KEYS) {
     const url = ROUTES[key][lang]
     const html = await render(url)
     if (!html.includes('<h1')) console.warn(`  aviso: ${url} no tiene <h1>`)
+    if (html.includes('PENDIENTE')) console.warn(`  aviso: ${url} todavía tiene datos marcados como PENDIENTE`)
     console.log(`  ${url.padEnd(20)} -> ${write(url, page(html, buildHeadTags(key, lang), lang))}`)
     count++
   }

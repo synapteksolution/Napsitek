@@ -194,6 +194,8 @@ const es = {
     selectedDate: 'Fecha Seleccionada',
     selectTime: 'Selecciona una hora',
     selectTimeError: 'Por favor selecciona una hora disponible.',
+    consentPrefix: 'Autorizo el tratamiento de mis datos personales según la ',
+    consentLink: 'política de privacidad',
     submit: 'Solicitar Reserva',
     submitting: 'Agendando en Google Calendar...',
     successTitle: '¡Reserva Agendada!',
@@ -206,6 +208,7 @@ const es = {
   },
   footer: {
     tagline: '© 2026 Napsi Tek — software para negocios.',
+    privacy: 'Política de privacidad',
     logoAlt: 'Napsi Tek Logo'
   },
   // Se muestra en la versión en español a visitantes con navegador en inglés, por eso está en inglés.
@@ -222,6 +225,7 @@ const es = {
     methodology: { title: 'Cómo trabajamos: sprints con pago contra entrega | Napsi Tek', description: 'Requerimientos antes de cotizar, sprints de costo fijo, pagas solo lo que ves funcionando, último sprint gratis, 3 meses de soporte y el código es tuyo.' },
     portfolio: { title: 'Portafolio y casos de éxito | Napsi Tek', description: 'Mira proyectos reales en producción: página web, sistema de inventario y sistema administrativo para la sastrería Le Veston.' },
     contact: { title: 'Agenda un diagnóstico de 20 min sin compromiso | Napsi Tek', description: 'Elige día y hora para una videollamada de 20 minutos. Analizamos cómo trabajas hoy y te proponemos una solución, sin compromiso.' },
+    privacy: { title: 'Política de tratamiento de datos personales | Napsi Tek', description: 'Cómo Napsi Tek recoge, usa y protege tus datos personales según la Ley 1581 de 2012.' },
     notFound: { title: 'Página no encontrada | Napsi Tek', description: 'La página que buscas no existe.' }
   },
   notFound: {
@@ -413,6 +417,8 @@ const en: typeof es = {
     selectedDate: 'Selected Date',
     selectTime: 'Pick a time',
     selectTimeError: 'Please pick an available time.',
+    consentPrefix: 'I authorize the processing of my personal data under the ',
+    consentLink: 'privacy policy',
     submit: 'Request Booking',
     submitting: 'Booking on Google Calendar...',
     successTitle: 'You\'re booked!',
@@ -425,6 +431,7 @@ const en: typeof es = {
   },
   footer: {
     tagline: '© 2026 Napsi Tek — software for businesses.',
+    privacy: 'Privacy policy',
     logoAlt: 'Napsi Tek Logo'
   },
   langBanner: {
@@ -440,6 +447,7 @@ const en: typeof es = {
     methodology: { title: 'How We Work: Fixed-Price Sprints | Napsi Tek', description: 'Requirements before quoting, fixed-cost sprints, pay only for working software, a free final sprint, 3 months of support, and you own the code.' },
     portfolio: { title: 'Portfolio & Case Studies | Napsi Tek', description: 'See real projects in production: website, inventory system and admin system for the Le Veston tailor shop.' },
     contact: { title: 'Book a 20-Min Discovery Call | Napsi Tek', description: 'Pick a day and time for a 20-minute video call. We review how you work today and propose a solution, no strings attached.' },
+    privacy: { title: 'Privacy Policy | Napsi Tek', description: 'How Napsi Tek collects, uses and protects your personal data.' },
     notFound: { title: 'Page not found | Napsi Tek', description: 'The page you are looking for does not exist.' }
   },
   notFound: {

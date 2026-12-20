@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Calendar, CheckCircle, MessageSquare, Loader
 import { useCalendar } from '../lib/useCalendar'
 import { toDateString } from '../lib/storeTime'
 import { fetchAvailability, createBooking, type TimeSlot } from '../services/bookingApi'
+import { Link } from 'react-router-dom'
 import { waLink as buildWaLink } from '../i18n/translations'
 import { useLanguage } from '../i18n/LanguageContext'
 
@@ -45,7 +46,7 @@ export function BookingSection() {
 }
 
 function BookingWidget() {
-  const { t, lang } = useLanguage()
+  const { t, lang, lp } = useLanguage()
   const b = t.booking
   const MONTHS = b.months
   const WEEKDAYS = b.weekdays
@@ -61,6 +62,7 @@ function BookingWidget() {
   const [telefono, setTelefono] = useState('')
   const [email, setEmail] = useState('')
   const [mensaje, setMensaje] = useState('')
+  const [consentimiento, setConsentimiento] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
   const {
@@ -120,6 +122,7 @@ function BookingWidget() {
       email,
       mensaje: mensaje.trim() || undefined,
       idioma: lang,
+      consentimiento,
       date: formattedDate,
       time: selectedTime,
     })
@@ -140,6 +143,7 @@ function BookingWidget() {
     setTelefono('')
     setEmail('')
     setMensaje('')
+    setConsentimiento(false)
     setSelectedTime('')
     setErrorMessage(null)
   }
@@ -370,6 +374,21 @@ function BookingWidget() {
                 </span>
               </div>
             </div>
+
+            <label htmlFor="booking-consent" className="flex items-start gap-3 text-sm text-gray-300 cursor-pointer">
+              <input
+                id="booking-consent"
+                type="checkbox"
+                required
+                checked={consentimiento}
+                onChange={(e) => setConsentimiento(e.target.checked)}
+                className="mt-1 h-4 w-4 shrink-0 accent-[var(--moss)]"
+              />
+              <span>
+                {b.consentPrefix}
+                <Link to={lp('privacy')} target="_blank" className="underline hover:text-white">{b.consentLink}</Link>.
+              </span>
+            </label>
 
             <div className="mt-6 pt-2">
               <button

@@ -9,6 +9,7 @@ export interface BookingPayload {
   email: string
   mensaje?: string // Qué quiere resolver el prospecto (opcional)
   idioma?: 'es' | 'en' // Idioma en que navegaba, para preparar la llamada
+  consentimiento: boolean // Autorización de tratamiento de datos (Ley 1581 de 2012)
   date: string // YYYY-MM-DD
   time: string // HH:mm
 }

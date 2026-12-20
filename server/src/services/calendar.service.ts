@@ -125,7 +125,7 @@ export class CalendarService {
 
       const eventRequestBody = {
         summary: `${booking.idioma === 'en' ? '[EN] ' : ''}Diagnóstico Napsi Tek - ${booking.nombre}`,
-        description: `Cita solicitada desde el sitio web${booking.idioma === 'en' ? ' en inglés (hacer la llamada en inglés)' : ''}.\n\nNombre: ${booking.nombre}\nTeléfono/WhatsApp: ${booking.telefono}\nCorreo: ${booking.email}${booking.mensaje ? `\n\nQué quiere resolver:\n${booking.mensaje}` : ''}`,
+        description: `Cita solicitada desde el sitio web${booking.idioma === 'en' ? ' en inglés (hacer la llamada en inglés)' : ''}.\n\nNombre: ${booking.nombre}\nTeléfono/WhatsApp: ${booking.telefono}\nCorreo: ${booking.email}${booking.mensaje ? `\n\nQué quiere resolver:\n${booking.mensaje}` : ''}${booking.consentimientoFecha ? `\n\nAutorizó el tratamiento de datos (política de privacidad): ${booking.consentimientoFecha}` : ''}`,
         start: {
           dateTime: startDateTime.toISOString(),
           timeZone: config.google.timeZone,
